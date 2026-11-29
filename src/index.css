@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-soft-pink: #F8C8DC;
+  --color-rose-pink: #E88AB4;
+  --color-deep-pink: #C13D79;
+  --color-ink: #24212A;
+  --color-blush-surface: #FFF8FB;
+  --color-blush-border: #F2DCE6;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #24212A;
+    background-color: #FFFFFF;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #C13D79;
+    outline-offset: 2px;
+  }
+}
+
+.roamora-gradient {
+  background: linear-gradient(135deg, #FFF8FB 0%, #F8C8DC 48%, #FFFFFF 100%);
+}
+
+.roamora-btn-primary {
+  background-color: #C13D79;
+  color: #FFFFFF;
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.roamora-btn-primary:hover:not(:disabled) {
+  background-color: #A62F65;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px rgba(193, 61, 121, 0.55);
+}
+
+.roamora-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.roamora-card {
+  background-color: #FFFFFF;
+  border: 1px solid #F2DCE6;
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 32px -18px rgba(36, 33, 42, 0.14);
+}
