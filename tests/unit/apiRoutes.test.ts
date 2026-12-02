@@ -6,9 +6,9 @@ import { generatePayFastSignature } from '../../server/services/payfast';
 // Stateful in-memory Supabase mock to test server-side ownership, admin auth, ITN verification, and cancellation rules
 const mockState = {
   usersByToken: {
-    'token-user-a': { id: 'user-a', email: 'a@roamora.test', role: 'user', full_name: 'User A', is_active: true },
-    'token-user-b': { id: 'user-b', email: 'b@roamora.test', role: 'user', full_name: 'User B', is_active: true },
-    'token-admin': { id: 'admin-1', email: 'admin@roamora.test', role: 'admin', full_name: 'Admin', is_active: true },
+    'token-user-a': { id: 'user-a', email: 'a@tripwise.test', role: 'user', full_name: 'User A', is_active: true },
+    'token-user-b': { id: 'user-b', email: 'b@tripwise.test', role: 'user', full_name: 'User B', is_active: true },
+    'token-admin': { id: 'admin-1', email: 'admin@tripwise.test', role: 'admin', full_name: 'Admin', is_active: true },
   } as Record<string, { id: string; email: string; role: 'user' | 'admin'; full_name: string; is_active: boolean }>,
   bookings: [
     {
@@ -163,7 +163,7 @@ describe('Express API Security, Ownership, Payments, Itineraries & Admin Routes'
     mockState.payments[0].signature_verified = false;
   });
 
-  it('returns 503 setup notice for flights and hotels when provider credentials are missing', async () => {
+  it('returns 503 setup notice for public flights and hotels search when provider credentials are missing', async () => {
     const flightRes = await request(app).post('/api/flights/search').send({
       origin: 'JFK',
       destination: 'CDG',
@@ -190,7 +190,13 @@ describe('Express API Security, Ownership, Payments, Itineraries & Admin Routes'
     expect(hotelRes.body.requiredEnv).toContain('AMADEUS_CLIENT_ID');
   });
 
-  it('rejects unauthenticated requests to protected booking & itinerary endpoints', async () => {
+  it('rejects unauthenticated requests to flight/hotel booking, bookings & itinerary endpoints', async () => {
+    const flightBookRes = await request(app).post('/api/flights/book').send({});
+    expect(flightBookRes.status).toBe(401);
+
+    const hotelBookRes = await request(app).post('/api/hotels/book').send({});
+    expect(hotelBookRes.status).toBe(401);
+
     const res = await request(app).get('/api/bookings');
     expect(res.status).toBe(401);
 
@@ -313,5 +319,112 @@ describe('Express API Security, Ownership, Payments, Itineraries & Admin Routes'
       .set('Authorization', 'Bearer token-admin');
     expect(allowed.status).toBe(200);
     expect(allowed.body.stats).toBeDefined();
+  });
+
+  it('records Pakistani bank / online bank transfers with ownership checks', async () => {
+    const app = createApp();
+
+    const forbidden = await request(app)
+      .post('/api/payments/bank/submit')
+      .set('Authorization', 'Bearer token-user-b')
+      .send({
+        bookingId: '11111111-1111-4111-8111-111111111111',
+        bankCode: 'MEEZAN',
+        bankName: 'Meezan Bank Limited',
+        channel: 'Online Banking / IBFT',
+        accountHolderName: 'User B',
+        transactionReference: 'TID-998811',
+      });
+    expect(forbidden.status).toBe(403);
+
+    const accepted = await request(app)
+      .post('/api/payments/bank/submit')
+      .set('Authorization', 'Bearer token-user-a')
+      .send({
+        bookingId: '11111111-1111-4111-8111-111111111111',
+        bankCode: 'MEEZAN',
+        bankName: 'Meezan Bank Limited',
+        channel: 'Online Banking / IBFT',
+        accountHolderName: 'Amina Tariq',
+        accountLast4: '7711',
+        transactionReference: 'TID-998811',
+      });
+    expect(accepted.status).toBe(201);
+    expect(accepted.body.bankPayment.bankCode).toBe('MEEZAN');
+    expect(accepted.body.bankPayment.transactionReference).toBe('TID-998811');
+    expect(mockState.bookings[0].metadata.bankPayment.accountHolderName).toBe('Amina Tariq');
+  });
+
+  it('locks booked seats against other passengers, supports using tickets, and applies 10-15% fee on cancellation', async () => {
+    const app = createApp();
+    const scopeKey = 'bus:fm-lahore-isb:2026-12-20:09:00 AM';
+
+    const reserveRes = await request(app)
+      .post('/api/seats/reserve')
+      .set('Authorization', 'Bearer token-user-a')
+      .send({
+        scopeKey,
+        seats: ['S1'],
+        ticket: {
+          id: 'BUS-FM-TEST1',
+          bookingType: 'bus',
+          status: 'confirmed_seat_locked',
+          provider: 'Faisal Movers',
+          providerReference: 'BUS-FM-TEST1',
+          title: 'Faisal Movers: Lahore → Islamabad',
+          summary: 'S1',
+          originCity: 'Lahore',
+          destinationCity: 'Islamabad',
+          travelStartDate: '2026-12-20',
+          travelEndDate: '2026-12-20',
+          totalAmount: 2600,
+          currency: 'PKR',
+          passengers: [{ fullName: 'User A', email: 'a@tripwise.test', phone: '03001112223' }],
+          payment: {
+            method: 'online_bank',
+            bankCode: 'HBL',
+            bankName: 'HBL',
+            channel: 'Online Banking / IBFT',
+            accountHolderName: 'User A',
+            transactionReference: 'TID-100',
+            status: 'paid_recorded',
+          },
+          userEmail: 'a@tripwise.test',
+          createdAt: new Date().toISOString(),
+        },
+      });
+    expect(reserveRes.status).toBe(201);
+
+    // Another passenger cannot book the same seat S1
+    const conflictRes = await request(app)
+      .post('/api/seats/reserve')
+      .set('Authorization', 'Bearer token-user-b')
+      .send({
+        scopeKey,
+        seats: ['S1'],
+        ticket: { id: 'BUS-FM-TEST2' },
+      });
+    expect(conflictRes.status).toBe(409);
+
+    // Owner uses the ticket -> returns full ticket details with status used_boarded
+    const useRes = await request(app)
+      .post('/api/seats/use')
+      .set('Authorization', 'Bearer token-user-a')
+      .send({ ticketId: 'BUS-FM-TEST1' });
+    expect(useRes.status).toBe(200);
+    expect(useRes.body.ticket.status).toBe('used_boarded');
+    expect(useRes.body.ticket.originCity).toBe('Lahore');
+
+    // Cancel -> deducts 10% or 15%, repays remainder, and releases S1
+    const cancelRes = await request(app)
+      .post('/api/seats/cancel')
+      .set('Authorization', 'Bearer token-user-a')
+      .send({ ticketId: 'BUS-FM-TEST1' });
+    expect(cancelRes.status).toBe(200);
+    expect([10, 15]).toContain(cancelRes.body.cancellation.deductionPercent);
+    expect(cancelRes.body.cancellation.refundNetAmount).toBeLessThan(2600);
+
+    const openSeats = await request(app).get(`/api/seats?scopeKey=${encodeURIComponent(scopeKey)}`);
+    expect(openSeats.body.bookedSeats).not.toContain('S1');
   });
 });

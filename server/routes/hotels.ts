@@ -75,8 +75,14 @@ hotelsRouter.post('/book', requireAuth, bookingRateLimiter, async (req: Authenti
         metadata: {
           hotel_id: verifiedOffer.hotelId,
           offer_id: verifiedOffer.offerId,
+          city_code: verifiedOffer.cityCode,
           room_type: verifiedOffer.roomType,
           address: verifiedOffer.address,
+          guest: {
+            fullName: `${input.guest.title} ${input.guest.firstName} ${input.guest.lastName}`.trim(),
+            email: input.guest.email,
+            phone: input.guest.phone,
+          },
         },
       })
       .select()

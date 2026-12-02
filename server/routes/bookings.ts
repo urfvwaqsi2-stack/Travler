@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { calculateCancellationBreakdown } from '../../shared/bankCatalog.js';
 import { recordAuditLog } from '../lib/audit.js';
 import { getSupabaseAdmin } from '../lib/supabaseAdmin.js';
 import { requireAuth, type AuthenticatedRequest } from '../middleware/auth.js';
@@ -19,7 +20,7 @@ bookingsRouter.get('/', async (req: AuthenticatedRequest, res, next) => {
 
     const { data, error } = await admin
       .from('bookings')
-      .select('*, payments(id, status, gateway, merchant_payment_id, gateway_payment_id, amount, currency, paid_at, signature_verified)')
+      .select('*, payments(id, status, gateway, merchant_payment_id, gateway_payment_id, amount, currency, paid_at, signature_verified, raw_payload)')
       .eq('user_id', req.user!.id)
       .order('created_at', { ascending: false });
 
@@ -42,7 +43,7 @@ bookingsRouter.get('/:id', async (req: AuthenticatedRequest, res, next) => {
 
     const { data: booking, error } = await admin
       .from('bookings')
-      .select('*, payments(id, status, gateway, merchant_payment_id, gateway_payment_id, amount, currency, paid_at, signature_verified)')
+      .select('*, payments(id, status, gateway, merchant_payment_id, gateway_payment_id, amount, currency, paid_at, signature_verified, raw_payload)')
       .eq('id', req.params.id)
       .maybeSingle();
 
@@ -111,6 +112,11 @@ bookingsRouter.post('/:id/cancel', bookingRateLimiter, async (req: Authenticated
       nextRefundStatus = beforeDeadline ? 'requested' : 'not_eligible';
     }
 
+    const feeBreakdown = calculateCancellationBreakdown(
+      Number(booking.total_amount || 0),
+      booking.travel_start_date,
+    );
+
     const { data: updated, error: updateErr } = await admin
       .from('bookings')
       .update({
@@ -121,6 +127,11 @@ bookingsRouter.post('/:id/cancel', bookingRateLimiter, async (req: Authenticated
           cancellation: {
             requested_at: new Date().toISOString(),
             requested_by: req.user!.id,
+            deduction_percent: feeBreakdown.deductionPercent,
+            refund_percent: feeBreakdown.refundPercent,
+            deduction_amount: feeBreakdown.deductionAmount,
+            refund_net_amount: feeBreakdown.refundNetAmount,
+            policy_reason: feeBreakdown.policyReason,
             provider_result: providerCancellation,
           },
         },

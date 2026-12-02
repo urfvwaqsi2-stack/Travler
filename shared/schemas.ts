@@ -11,12 +11,12 @@ export const flightSearchSchema = z
     origin: z
       .string()
       .trim()
-      .regex(iataCodeRegex, 'Origin must be a 3-letter IATA airport code (e.g. JFK)')
+      .regex(iataCodeRegex, 'Origin must be a 3-letter IATA airport code (e.g. KHI)')
       .transform((v) => v.toUpperCase()),
     destination: z
       .string()
       .trim()
-      .regex(iataCodeRegex, 'Destination must be a 3-letter IATA airport code (e.g. CDG)')
+      .regex(iataCodeRegex, 'Destination must be a 3-letter IATA airport code (e.g. ISB)')
       .transform((v) => v.toUpperCase()),
     departureDate: z.string().regex(isoDateRegex, 'Departure date must be YYYY-MM-DD'),
     returnDate: z.string().regex(isoDateRegex, 'Return date must be YYYY-MM-DD').optional().or(z.literal('')),
@@ -26,7 +26,7 @@ export const flightSearchSchema = z
     preferredAirline: z
       .string()
       .trim()
-      .regex(/^[A-Za-z0-9]{2}$/, 'Airline IATA code must be 2 characters (e.g. EK, PK)')
+      .regex(/^[A-Za-z0-9]{2}$/, 'Airline IATA code must be 2 characters (e.g. PK, PA)')
       .transform((v) => v.toUpperCase())
       .optional()
       .or(z.literal('')),
@@ -147,6 +147,26 @@ export const paymentInitiateSchema = z.object({
   bookingId: z.string().uuid('Valid booking ID is required'),
 });
 
+export const bankPaymentSchema = z.object({
+  bookingId: z.string().trim().min(1, 'Valid booking ID is required'),
+  bankCode: z.string().trim().min(2, 'Select a Pakistani bank or online bank').max(32),
+  bankName: z.string().trim().min(2, 'Bank name is required').max(120),
+  channel: z.enum([
+    'Raast Instant Transfer',
+    'Online Banking / IBFT',
+    'Mobile Wallet App',
+    'Branch / ATM Deposit',
+  ]),
+  accountHolderName: z.string().trim().min(2, 'Account holder name is required').max(120),
+  accountLast4: z
+    .string()
+    .trim()
+    .regex(/^(\d{4})?$/, 'Enter up to 4 digits only')
+    .optional()
+    .or(z.literal('')),
+  transactionReference: z.string().trim().min(3, 'Enter Bank TID or Reference ID').max(80),
+});
+
 export const contactInquirySchema = z.object({
   name: z.string().trim().min(2, 'Name is required').max(120),
   email: z.string().trim().email('Valid email address is required'),
@@ -158,6 +178,30 @@ export const profileUpdateSchema = z.object({
   full_name: z.string().trim().min(2, 'Full name must be at least 2 characters').max(120),
   phone: z.string().trim().max(30).optional().or(z.literal('')),
   preferred_currency: z.enum(['USD', 'EUR', 'GBP', 'ZAR']).default('USD'),
+});
+
+export const loginSchema = z.object({
+  email: z.string().trim().email('A valid email address is required'),
+  password: z.string().min(1, 'Password is required'),
+});
+
+export const registerSchema = z.object({
+  fullName: z.string().trim().min(2, 'Full name must be at least 2 characters').max(120),
+  email: z.string().trim().email('A valid email address is required'),
+  password: z.string().min(8, 'Password must be at least 8 characters').max(128),
+});
+
+export const verifyOtpSchema = z.object({
+  email: z.string().trim().email('A valid email address is required'),
+  otp: z.string().trim().regex(/^\d{6}$/, 'Enter the 6-digit OTP code'),
+  purpose: z.enum(['register', 'login']),
+  challengeToken: z.string().optional(),
+});
+
+export const resendOtpSchema = z.object({
+  email: z.string().trim().email('A valid email address is required'),
+  purpose: z.enum(['register', 'login']),
+  challengeToken: z.string().optional(),
 });
 
 export const reviewCreateSchema = z.object({
@@ -176,4 +220,6 @@ export type ItineraryCreateInput = z.infer<typeof itineraryCreateSchema>;
 export type ItineraryStopInput = z.infer<typeof itineraryStopInputSchema>;
 export type ContactInquiryInput = z.infer<typeof contactInquirySchema>;
 export type ProfileUpdateInput = z.infer<typeof profileUpdateSchema>;
+export type LoginInput = z.infer<typeof loginSchema>;
 export type ReviewCreateInput = z.infer<typeof reviewCreateSchema>;
+export type BankPaymentSubmitInput = z.infer<typeof bankPaymentSchema>;

@@ -84,11 +84,11 @@ export function AdminDashboardPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#C13D79]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#006CE4]">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             Server-Enforced Admin Console
           </span>
-          <h1 className="mt-1 font-display text-4xl font-bold text-[#24212A]">Admin Dashboard</h1>
+          <h1 className="mt-1 font-display text-4xl font-bold text-[#1A1A1A]">Admin Dashboard</h1>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -100,8 +100,8 @@ export function AdminDashboardPage() {
                 onClick={() => setTab(t)}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold capitalize ${
                   tab === t
-                    ? 'bg-[#C13D79] text-white'
-                    : 'border border-[#F2DCE6] bg-white text-[#24212A] hover:border-[#E88AB4]'
+                    ? 'bg-[#006CE4] text-white'
+                    : 'border border-[#D6E2F5] bg-white text-[#1A1A1A] hover:border-[#8DBCF5]'
                 }`}
               >
                 {t}
@@ -126,8 +126,8 @@ export function AdminDashboardPage() {
             { label: 'Verified Paid Volume', value: `$${stats.totalPaidAmount.toFixed(2)}` },
           ].map((stat) => (
             <div key={stat.label} className="roamora-card p-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#C13D79]">{stat.label}</p>
-              <p className="mt-2 font-display text-3xl font-bold text-[#24212A]">{stat.value}</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#006CE4]">{stat.label}</p>
+              <p className="mt-2 font-display text-3xl font-bold text-[#1A1A1A]">{stat.value}</p>
             </div>
           ))}
         </div>
@@ -136,7 +136,7 @@ export function AdminDashboardPage() {
       {tab === 'bookings' && (
         <div className="roamora-card mt-8 overflow-x-auto p-5">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#F2DCE6] text-xs uppercase text-[#C13D79]">
+            <thead className="border-b border-[#D6E2F5] text-xs uppercase text-[#006CE4]">
               <tr>
                 <th className="py-2 pr-4">Title</th>
                 <th className="py-2 pr-4">Traveler</th>
@@ -147,7 +147,7 @@ export function AdminDashboardPage() {
             </thead>
             <tbody>
               {bookings.map((b) => (
-                <tr key={b.id} className="border-b border-[#F2DCE6]/60">
+                <tr key={b.id} className="border-b border-[#D6E2F5]/60">
                   <td className="py-3 pr-4 font-semibold">{b.title}</td>
                   <td className="py-3 pr-4 text-xs">{b.profiles?.email}</td>
                   <td className="py-3 pr-4">
@@ -161,7 +161,7 @@ export function AdminDashboardPage() {
                       aria-label={`Change status for ${b.title}`}
                       value={b.status}
                       onChange={(e) => updateBookingStatus(b.id, e.target.value)}
-                      className="rounded-lg border border-[#F2DCE6] px-2 py-1 text-xs"
+                      className="rounded-lg border border-[#D6E2F5] px-2 py-1 text-xs"
                     >
                       <option value="pending_payment">pending_payment</option>
                       <option value="confirmed">confirmed</option>
@@ -180,7 +180,7 @@ export function AdminDashboardPage() {
       {tab === 'users' && (
         <div className="roamora-card mt-8 overflow-x-auto p-5">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#F2DCE6] text-xs uppercase text-[#C13D79]">
+            <thead className="border-b border-[#D6E2F5] text-xs uppercase text-[#006CE4]">
               <tr>
                 <th className="py-2 pr-4">Email</th>
                 <th className="py-2 pr-4">Name</th>
@@ -191,16 +191,16 @@ export function AdminDashboardPage() {
             </thead>
             <tbody>
               {users.map((u) => (
-                <tr key={u.id} className="border-b border-[#F2DCE6]/60">
+                <tr key={u.id} className="border-b border-[#D6E2F5]/60">
                   <td className="py-3 pr-4">{u.email}</td>
                   <td className="py-3 pr-4">{u.full_name || '—'}</td>
-                  <td className="py-3 pr-4 font-semibold uppercase text-[#C13D79]">{u.role}</td>
+                  <td className="py-3 pr-4 font-semibold uppercase text-[#006CE4]">{u.role}</td>
                   <td className="py-3 pr-4">{u.is_active ? 'Active' : 'Disabled'}</td>
                   <td className="py-3">
                     <button
                       type="button"
                       onClick={() => toggleUserActive(u.id, u.is_active)}
-                      className="rounded-full border border-[#E88AB4] px-3 py-1 text-xs font-semibold text-[#C13D79]"
+                      className="rounded-full border border-[#8DBCF5] px-3 py-1 text-xs font-semibold text-[#006CE4]"
                     >
                       {u.is_active ? 'Deactivate' : 'Activate'}
                     </button>
@@ -217,13 +217,13 @@ export function AdminDashboardPage() {
           {destinations.map((d) => (
             <div
               key={d.id}
-              className="flex items-center justify-between rounded-xl border border-[#F2DCE6] bg-[#FFF8FB] p-3.5 text-sm"
+              className="flex items-center justify-between rounded-xl border border-[#D6E2F5] bg-[#F5F8FD] p-3.5 text-sm"
             >
               <div>
                 <strong>
                   {d.name}, {d.country}
                 </strong>{' '}
-                <span className="text-xs text-[#24212A]/65">({d.iata_city_code})</span>
+                <span className="text-xs text-[#1A1A1A]/65">({d.iata_city_code})</span>
               </div>
               <button
                 type="button"
@@ -242,18 +242,18 @@ export function AdminDashboardPage() {
           {reviews.map((r) => (
             <div
               key={r.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#F2DCE6] bg-[#FFF8FB] p-4 text-sm"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D6E2F5] bg-[#F5F8FD] p-4 text-sm"
             >
               <div>
                 <p className="font-semibold">
                   {r.title} ({r.rating}/5)
                 </p>
-                <p className="text-xs text-[#24212A]/75">{r.comment}</p>
+                <p className="text-xs text-[#1A1A1A]/75">{r.comment}</p>
               </div>
               <button
                 type="button"
                 onClick={() => toggleReviewApproval(r.id, r.is_approved)}
-                className="rounded-full border border-[#E88AB4] px-3 py-1 text-xs font-semibold text-[#C13D79]"
+                className="rounded-full border border-[#8DBCF5] px-3 py-1 text-xs font-semibold text-[#006CE4]"
               >
                 {r.is_approved ? 'Hide Review' : 'Approve Review'}
               </button>
@@ -267,13 +267,13 @@ export function AdminDashboardPage() {
           {auditLogs.map((log) => (
             <div
               key={log.id}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F2DCE6] bg-[#FFF8FB] px-3.5 py-2.5"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D6E2F5] bg-[#F5F8FD] px-3.5 py-2.5"
             >
               <div>
-                <strong className="text-[#C13D79]">{log.action}</strong> · {log.resource_type}{' '}
+                <strong className="text-[#006CE4]">{log.action}</strong> · {log.resource_type}{' '}
                 {log.resource_id}
               </div>
-              <div className="text-[#24212A]/70">
+              <div className="text-[#1A1A1A]/70">
                 {log.actor_email || 'system'} · {new Date(log.created_at).toLocaleString()}
               </div>
             </div>

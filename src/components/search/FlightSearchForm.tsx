@@ -14,10 +14,9 @@ const DEFAULT_DEPART = new Date(Date.now() + 14 * 86400000).toISOString().slice(
 const DEFAULT_RETURN = new Date(Date.now() + 21 * 86400000).toISOString().slice(0, 10);
 
 const AIRPORT_GROUPS: AirportOption['regionGroup'][] = [
-  'Dubai & UAE',
-  'Pakistan',
-  'India',
-  'Global Hubs',
+  'Federal & Punjab',
+  'Sindh & Balochistan',
+  'KPK & Gilgit-Baltistan',
 ];
 
 function AirportSelect({
@@ -37,7 +36,7 @@ function AirportSelect({
       onChange={(e) => {
         if (e.target.value) onSelect(e.target.value);
       }}
-      className="mt-1.5 w-full rounded-lg border border-[#F2DCE6] bg-[#FFF8FB] px-2.5 py-1.5 text-xs text-[#24212A] focus:border-[#C13D79] focus:outline-none"
+      className="mt-1.5 w-full rounded-lg border border-[#D6E2F5] bg-[#F5F8FD] px-2.5 py-1.5 text-xs text-[#1A1A1A] focus:border-[#006CE4] focus:outline-none"
     >
       <option value="">Choose airport...</option>
       {AIRPORT_GROUPS.map((group) => (
@@ -55,8 +54,8 @@ function AirportSelect({
 
 export function FlightSearchForm({ initialValues, onSearch, compact = false }: FlightSearchFormProps) {
   const navigate = useNavigate();
-  const [origin, setOrigin] = useState(initialValues?.origin || 'JFK');
-  const [destination, setDestination] = useState(initialValues?.destination || 'CDG');
+  const [origin, setOrigin] = useState(initialValues?.origin || 'KHI');
+  const [destination, setDestination] = useState(initialValues?.destination || 'ISB');
   const [tripType, setTripType] = useState<'round_trip' | 'one_way'>(
     initialValues?.tripType || 'round_trip',
   );
@@ -150,8 +149,8 @@ export function FlightSearchForm({ initialValues, onSearch, compact = false }: F
               onClick={() => setTripType(mode)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 tripType === mode
-                  ? 'bg-[#C13D79] text-white'
-                  : 'border border-[#F2DCE6] bg-[#FFF8FB] text-[#24212A] hover:border-[#E88AB4]'
+                  ? 'bg-[#006CE4] text-white'
+                  : 'border border-[#D6E2F5] bg-[#F5F8FD] text-[#1A1A1A] hover:border-[#8DBCF5]'
               }`}
             >
               {mode === 'round_trip' ? 'Round-trip' : 'One-way'}
@@ -162,7 +161,7 @@ export function FlightSearchForm({ initialValues, onSearch, compact = false }: F
         <div className="flex items-center gap-2">
           <label
             htmlFor="preferred-airline-select"
-            className="text-xs font-semibold uppercase tracking-wide text-[#24212A]/75"
+            className="text-xs font-semibold uppercase tracking-wide text-[#1A1A1A]/75"
           >
             Airline
           </label>
@@ -171,7 +170,7 @@ export function FlightSearchForm({ initialValues, onSearch, compact = false }: F
             aria-label="Preferred Airline"
             value={preferredAirline}
             onChange={(e) => setPreferredAirline(e.target.value)}
-            className="rounded-full border border-[#F2DCE6] bg-[#FFF8FB] px-3.5 py-1.5 text-xs font-semibold text-[#24212A] focus:border-[#C13D79] focus:outline-none"
+            className="rounded-full border border-[#D6E2F5] bg-[#F5F8FD] px-3.5 py-1.5 text-xs font-semibold text-[#1A1A1A] focus:border-[#006CE4] focus:outline-none"
           >
             <option value="">All Airlines</option>
             {FEATURED_AIRLINES.map((airline) => (
@@ -185,7 +184,7 @@ export function FlightSearchForm({ initialValues, onSearch, compact = false }: F
 
       <div className={`grid gap-3 ${compact ? 'md:grid-cols-6' : 'sm:grid-cols-2 lg:grid-cols-6'}`}>
         <div>
-          <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[#24212A]/75">
+          <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[#1A1A1A]/75">
             From (IATA)
           </label>
           <input
@@ -193,9 +192,9 @@ export function FlightSearchForm({ initialValues, onSearch, compact = false }: F
             maxLength={3}
             value={origin}
             onChange={(e) => setOrigin(e.target.value.toUpperCase())}
-            placeholder="DXB / KHI / DEL"
+            placeholder="KHI / LHE / ISB"
             required
-            className="w-full rounded-xl border border-[#F2DCE6] bg-white px-3.5 py-2.5 text-sm font-semibold uppercase text-[#24212A] focus:border-[#C13D79] focus:outline-none"
+            className="w-full rounded-xl border border-[#D6E2F5] bg-white px-3.5 py-2.5 text-sm font-semibold uppercase text-[#1A1A1A] focus:border-[#006CE4] focus:outline-none"
           />
           <AirportSelect
             ariaLabel="Select origin airport"
@@ -205,7 +204,7 @@ export function FlightSearchForm({ initialValues, onSearch, compact = false }: F
         </div>
 
         <div className="relative">
-          <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[#24212A]/75">
+          <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[#1A1A1A]/75">
             To (IATA)
           </label>
           <div className="flex gap-1.5">
@@ -214,16 +213,16 @@ export function FlightSearchForm({ initialValues, onSearch, compact = false }: F
               maxLength={3}
               value={destination}
               onChange={(e) => setDestination(e.target.value.toUpperCase())}
-              placeholder="DXB / ISB / BOM"
+              placeholder="ISB / KDU / GIL"
               required
-              className="w-full rounded-xl border border-[#F2DCE6] bg-white px-3.5 py-2.5 text-sm font-semibold uppercase text-[#24212A] focus:border-[#C13D79] focus:outline-none"
+              className="w-full rounded-xl border border-[#D6E2F5] bg-white px-3.5 py-2.5 text-sm font-semibold uppercase text-[#1A1A1A] focus:border-[#006CE4] focus:outline-none"
             />
             <button
               type="button"
               onClick={handleSwap}
               title="Swap airports"
               aria-label="Swap origin and destination"
-              className="shrink-0 rounded-xl border border-[#F2DCE6] bg-[#FFF8FB] px-2.5 text-[#C13D79] hover:bg-[#F8C8DC]/50"
+              className="shrink-0 rounded-xl border border-[#D6E2F5] bg-[#F5F8FD] px-2.5 text-[#006CE4] hover:bg-[#D6E6FC]/50"
             >
               <ArrowRightLeft className="h-4 w-4" />
             </button>
@@ -236,8 +235,8 @@ export function FlightSearchForm({ initialValues, onSearch, compact = false }: F
         </div>
 
         <div>
-          <label className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[#24212A]/75">
-            <Calendar className="h-3.5 w-3.5 text-[#C13D79]" aria-hidden="true" />
+          <label className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[#1A1A1A]/75">
+            <Calendar className="h-3.5 w-3.5 text-[#006CE4]" aria-hidden="true" />
             Depart
           </label>
           <input
@@ -245,13 +244,13 @@ export function FlightSearchForm({ initialValues, onSearch, compact = false }: F
             value={departureDate}
             onChange={(e) => setDepartureDate(e.target.value)}
             required
-            className="w-full rounded-xl border border-[#F2DCE6] bg-white px-3 py-2.5 text-sm text-[#24212A] focus:border-[#C13D79] focus:outline-none"
+            className="w-full rounded-xl border border-[#D6E2F5] bg-white px-3 py-2.5 text-sm text-[#1A1A1A] focus:border-[#006CE4] focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[#24212A]/75">
-            <Calendar className="h-3.5 w-3.5 text-[#C13D79]" aria-hidden="true" />
+          <label className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[#1A1A1A]/75">
+            <Calendar className="h-3.5 w-3.5 text-[#006CE4]" aria-hidden="true" />
             Return
           </label>
           <input
@@ -259,13 +258,13 @@ export function FlightSearchForm({ initialValues, onSearch, compact = false }: F
             value={returnDate}
             disabled={tripType === 'one_way'}
             onChange={(e) => setReturnDate(e.target.value)}
-            className="w-full rounded-xl border border-[#F2DCE6] bg-white px-3 py-2.5 text-sm text-[#24212A] disabled:bg-slate-50 disabled:text-slate-400 focus:border-[#C13D79] focus:outline-none"
+            className="w-full rounded-xl border border-[#D6E2F5] bg-white px-3 py-2.5 text-sm text-[#1A1A1A] disabled:bg-slate-50 disabled:text-slate-400 focus:border-[#006CE4] focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[#24212A]/75">
-            <Users className="h-3.5 w-3.5 text-[#C13D79]" aria-hidden="true" />
+          <label className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[#1A1A1A]/75">
+            <Users className="h-3.5 w-3.5 text-[#006CE4]" aria-hidden="true" />
             Travelers
           </label>
           <input
@@ -274,18 +273,18 @@ export function FlightSearchForm({ initialValues, onSearch, compact = false }: F
             max={9}
             value={passengers}
             onChange={(e) => setPassengers(Number(e.target.value))}
-            className="w-full rounded-xl border border-[#F2DCE6] bg-white px-3 py-2.5 text-sm text-[#24212A] focus:border-[#C13D79] focus:outline-none"
+            className="w-full rounded-xl border border-[#D6E2F5] bg-white px-3 py-2.5 text-sm text-[#1A1A1A] focus:border-[#006CE4] focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[#24212A]/75">
+          <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[#1A1A1A]/75">
             Cabin
           </label>
           <select
             value={cabinClass}
             onChange={(e) => setCabinClass(e.target.value as typeof cabinClass)}
-            className="w-full rounded-xl border border-[#F2DCE6] bg-white px-3 py-2.5 text-sm text-[#24212A] focus:border-[#C13D79] focus:outline-none"
+            className="w-full rounded-xl border border-[#D6E2F5] bg-white px-3 py-2.5 text-sm text-[#1A1A1A] focus:border-[#006CE4] focus:outline-none"
           >
             <option value="economy">Economy</option>
             <option value="premium_economy">Premium Economy</option>

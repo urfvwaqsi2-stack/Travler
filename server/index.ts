@@ -4,5 +4,5 @@ import { env } from './config/env.js';
 const app = createApp();
 
 app.listen(env.port, () => {
-  console.log(`[ROAMORA API] Listening on http://localhost:${env.port}`);
+  console.log(`[TripWise API] Listening on http://localhost:${env.port}`);
 });

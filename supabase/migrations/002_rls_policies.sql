@@ -92,11 +92,11 @@ CREATE POLICY "bookings_update_admin_only" ON public.bookings
 CREATE POLICY "payments_select_own_or_admin" ON public.payments
   FOR SELECT USING (user_id = auth.uid() OR public.is_admin());
 
--- ITINERARIES (owner, accepted collaborator, public, or admin)
+-- ITINERARIES (owner, accepted collaborator, authenticated public, or admin)
 CREATE POLICY "itineraries_select_accessible" ON public.itineraries
   FOR SELECT USING (
     user_id = auth.uid()
-    OR is_public = TRUE
+    OR (auth.uid() IS NOT NULL AND is_public = TRUE)
     OR public.has_itinerary_access(id, FALSE)
     OR public.is_admin()
   );

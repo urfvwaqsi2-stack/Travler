@@ -1,98 +1,162 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Lock, Mail } from 'lucide-react';
+import { ArrowRight, Lock, Mail } from 'lucide-react';
+import { loginSchema } from '../../shared/schemas';
+import { Auth3DLayout } from '../components/auth/Auth3DLayout';
+import { OtpVerificationForm } from '../components/auth/OtpVerificationForm';
 import { SetupNotice } from '../components/common/SetupNotice';
-import { useAuth } from '../contexts/AuthContext';
+import { consumePostAuthRedirect } from '../components/layout/ProtectedRoute';
+import { useAuth, type OtpChallengeState } from '../contexts/AuthContext';
 
 export function LoginPage() {
-  const { signIn, isConfigured } = useAuth();
+  const { signIn, verifyOtp, resendOtp, isConfigured } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [otpChallenge, setOtpChallenge] = useState<OtpChallengeState | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const from = (location.state as { from?: string } | null)?.from || '/dashboard';
+  const stateFrom = (location.state as { from?: string } | null)?.from;
+  const from = stateFrom || '/dashboard';
+  const isBookingGate = from.startsWith('/checkout');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const resolveDestination = () => {
+    const saved = consumePostAuthRedirect();
+    if (saved) return saved;
+    if (stateFrom) return stateFrom;
+    return '/dashboard';
+  };
+
+  const handlePasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!email.trim() || !password) {
-      setError('Email and password are required.');
+    setStatusMsg(null);
+    const parsed = loginSchema.safeParse({ email, password });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message || 'Email and password are required.');
       return;
     }
 
     setSubmitting(true);
-    const res = await signIn(email.trim(), password);
+    const res = await signIn(parsed.data.email, parsed.data.password);
     setSubmitting(false);
 
     if (res.error) {
       setError(res.error);
       return;
     }
-    navigate(from, { replace: true });
+
+    if (res.otpChallenge) {
+      setOtpChallenge(res.otpChallenge);
+      setStatusMsg(
+        res.otpChallenge.message ||
+          'Enter the 6-digit OTP sent to your email (expires in 5 minutes).',
+      );
+      return;
+    }
+
+    navigate(resolveDestination(), { replace: true });
   };
 
   return (
-    <div className="mx-auto max-w-md px-4 py-14 sm:px-6">
-      <div className="roamora-card p-6 sm:p-8">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#C13D79]">
-          Welcome Back
-        </span>
-        <h1 className="mt-1 font-display text-4xl font-bold text-[#24212A]">Sign in to ROAMORA</h1>
-        <p className="mt-1 text-sm text-[#24212A]/75">
-          Access your bookings, trips, and verified traveler profile.
-        </p>
+    <Auth3DLayout
+      mode="login"
+      eyebrow={otpChallenge ? 'Step 2 · OTP Verification' : 'Welcome Back'}
+      title={otpChallenge ? 'Verify Login OTP' : 'Sign in to TripWise'}
+      subtitle={
+        otpChallenge
+          ? `Enter the 6-digit OTP sent to ${otpChallenge.email} to unlock access.`
+          : 'Sign in with your own email, password, and 6-digit OTP verification.'
+      }
+    >
+      {isBookingGate && (
+        <div className="mt-4 rounded-2xl border border-[#8DBCF5] bg-[#F5F8FD] p-3.5 text-xs text-[#1A1A1A]">
+          <p className="font-bold text-[#006CE4]">Account & OTP Required to Book Tickets</p>
+          <p className="mt-0.5 text-[#1A1A1A]/80">
+            Create an account or sign in and verify via 6-digit OTP to complete your ticket or
+            hotel reservation.
+          </p>
+        </div>
+      )}
 
-        {!isConfigured && (
-          <div className="mt-4">
-            <SetupNotice
-              title="Supabase Auth Not Configured"
-              message="Authentication uses real Supabase Auth. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env to enable login."
-              requiredEnv={['VITE_SUPABASE_URL', 'VITE_SUPABASE_ANON_KEY']}
-              provider="Supabase Auth"
-            />
-          </div>
-        )}
+      {!isConfigured && (
+        <div className="mt-4">
+          <SetupNotice
+            title="Authentication Setup Notice"
+            message="Configure AUTH_SESSION_SECRET, SMTP_USER, and SMTP_PASS on the backend (.env) to enable email + password + OTP login."
+            requiredEnv={['AUTH_SESSION_SECRET', 'SMTP_USER', 'SMTP_PASS']}
+            provider="TripWise Auth"
+          />
+        </div>
+      )}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+      {otpChallenge ? (
+        <OtpVerificationForm
+          inputId="login-otp"
+          challenge={otpChallenge}
+          statusMsg={statusMsg}
+          submitLabel="Verify OTP & Enter"
+          submittingLabel="Verifying OTP..."
+          backLabel="Use different email"
+          verifyOtp={verifyOtp}
+          resendOtp={resendOtp}
+          onChallengeChange={setOtpChallenge}
+          onStatusChange={setStatusMsg}
+          onVerified={() => navigate(resolveDestination(), { replace: true })}
+        />
+      ) : (
+        <form onSubmit={handlePasswordSubmit} className="mt-6 space-y-4" noValidate>
           <div>
-            <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase text-[#24212A]/75">
-              <Mail className="h-3.5 w-3.5 text-[#C13D79]" aria-hidden="true" />
-              Email
+            <label
+              htmlFor="login-email"
+              className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase text-[#1A1A1A]/75"
+            >
+              <Mail className="h-3.5 w-3.5 text-[#006CE4]" aria-hidden="true" />
+              Email <span className="text-[#006CE4]">*</span>
             </label>
             <input
+              id="login-email"
               type="email"
               required
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-xl border border-[#F2DCE6] px-3.5 py-2.5 text-sm"
+              className="roamora-input-3d w-full rounded-xl px-3.5 py-2.5 text-sm"
               placeholder="you@example.com"
             />
           </div>
 
           <div>
-            <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase text-[#24212A]/75">
-              <Lock className="h-3.5 w-3.5 text-[#C13D79]" aria-hidden="true" />
-              Password
+            <label
+              htmlFor="login-password"
+              className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase text-[#1A1A1A]/75"
+            >
+              <Lock className="h-3.5 w-3.5 text-[#006CE4]" aria-hidden="true" />
+              Password <span className="text-[#006CE4]">*</span>
             </label>
             <input
+              id="login-password"
               type="password"
               required
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-[#F2DCE6] px-3.5 py-2.5 text-sm"
+              className="roamora-input-3d w-full rounded-xl px-3.5 py-2.5 text-sm"
               placeholder="••••••••"
             />
           </div>
 
           <div className="flex items-center justify-between text-xs">
-            <Link to="/forgot-password" className="font-semibold text-[#C13D79] hover:underline">
+            <Link to="/forgot-password" className="font-semibold text-[#006CE4] hover:underline">
               Forgot password?
             </Link>
-            <Link to="/register" className="font-medium text-[#24212A]/75 hover:text-[#C13D79]">
+            <Link
+              to="/register"
+              state={location.state}
+              className="font-medium text-[#1A1A1A]/75 hover:text-[#006CE4]"
+            >
               Create account
             </Link>
           </div>
@@ -106,12 +170,16 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="roamora-btn-primary w-full rounded-full py-2.5 text-sm font-semibold"
+            className="roamora-btn-3d group inline-flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-bold"
           >
-            {submitting ? 'Signing in...' : 'Log In'}
+            <span>{submitting ? 'Checking credentials...' : 'Log In'}</span>
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </button>
         </form>
-      </div>
-    </div>
+      )}
+    </Auth3DLayout>
   );
 }

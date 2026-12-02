@@ -85,7 +85,7 @@ export function DestinationDetailsPage() {
     return (
       <div className="mx-auto max-w-4xl px-4 py-16 text-center">
         <h1 className="font-display text-3xl font-bold">Destination not found</h1>
-        <Link to="/destinations" className="mt-4 inline-block text-sm font-semibold text-[#C13D79]">
+        <Link to="/destinations" className="mt-4 inline-block text-sm font-semibold text-[#006CE4]">
           Back to all destinations
         </Link>
       </div>
@@ -94,12 +94,12 @@ export function DestinationDetailsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-[#24212A]/70">
-        <Link to="/destinations" className="hover:text-[#C13D79]">
+      <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-[#1A1A1A]/70">
+        <Link to="/destinations" className="hover:text-[#006CE4]">
           Destinations
         </Link>
         <span>/</span>
-        <span className="font-semibold text-[#C13D79]">{destination.name}</span>
+        <span className="font-semibold text-[#006CE4]">{destination.name}</span>
       </div>
 
       <div className="roamora-card overflow-hidden">
@@ -109,7 +109,7 @@ export function DestinationDetailsPage() {
             alt={destination.name}
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#24212A]/75 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/75 via-transparent to-transparent" />
           <div className="absolute bottom-6 left-6 right-6 text-white">
             <div className="mb-2 flex flex-wrap items-center gap-2">
               {destination.is_sample && <SampleBadge label="Sample Destination Guide" />}
@@ -127,21 +127,21 @@ export function DestinationDetailsPage() {
         <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[2fr_1fr]">
           <div className="space-y-6">
             <div>
-              <h2 className="font-display text-2xl font-bold text-[#24212A]">Overview</h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#24212A]/80">
+              <h2 className="font-display text-2xl font-bold text-[#1A1A1A]">Overview</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#1A1A1A]/80">
                 {destination.description}
               </p>
             </div>
 
             <div>
-              <h2 className="font-display text-2xl font-bold text-[#24212A]">Curated Highlights</h2>
+              <h2 className="font-display text-2xl font-bold text-[#1A1A1A]">Curated Highlights</h2>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                 {destination.highlights.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-2 rounded-xl border border-[#F2DCE6] bg-[#FFF8FB] px-3.5 py-2.5 text-sm"
+                    className="flex items-center gap-2 rounded-xl border border-[#D6E2F5] bg-[#F5F8FD] px-3.5 py-2.5 text-sm"
                   >
-                    <MapPin className="h-4 w-4 text-[#C13D79]" aria-hidden="true" />
+                    <MapPin className="h-4 w-4 text-[#006CE4]" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -149,11 +149,11 @@ export function DestinationDetailsPage() {
             </div>
           </div>
 
-          <aside className="space-y-4 rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-5">
-            <h2 className="font-display text-2xl font-bold text-[#24212A]">Plan This Trip</h2>
+          <aside className="space-y-4 rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-5">
+            <h2 className="font-display text-2xl font-bold text-[#1A1A1A]">Plan This Trip</h2>
             <div className="space-y-2 text-sm">
               <p className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-[#C13D79]" aria-hidden="true" />
+                <Calendar className="h-4 w-4 text-[#006CE4]" aria-hidden="true" />
                 <span>
                   <strong>Best Season:</strong> {destination.best_time_to_visit}
                 </span>
@@ -174,7 +174,7 @@ export function DestinationDetailsPage() {
               </Link>
               <Link
                 to={`/hotels?cityCode=${destination.iata_city_code}`}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#C13D79] bg-white px-4 py-2.5 text-sm font-semibold text-[#C13D79] hover:bg-[#F8C8DC]/30"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#006CE4] bg-white px-4 py-2.5 text-sm font-semibold text-[#006CE4] hover:bg-[#D6E6FC]/30"
               >
                 <Building2 className="h-4 w-4" aria-hidden="true" />
                 Search Live Hotels in {destination.iata_city_code}
@@ -187,7 +187,7 @@ export function DestinationDetailsPage() {
       {hotels.length > 0 && (
         <section className="mt-12">
           <div className="mb-5 flex flex-wrap items-center gap-3">
-            <h2 className="font-display text-3xl font-bold text-[#24212A]">
+            <h2 className="font-display text-3xl font-bold text-[#1A1A1A]">
               Sample Showcase Stays in {destination.name}
             </h2>
             <SampleBadge label="Demo / Sample Data Only" />
@@ -202,23 +202,23 @@ export function DestinationDetailsPage() {
 
       <section className="mt-12 grid gap-8 lg:grid-cols-2">
         <div className="roamora-card p-6">
-          <h2 className="font-display text-2xl font-bold text-[#24212A]">Traveler Reviews</h2>
+          <h2 className="font-display text-2xl font-bold text-[#1A1A1A]">Traveler Reviews</h2>
           {reviews.length === 0 ? (
-            <p className="mt-3 text-sm text-[#24212A]/70">
+            <p className="mt-3 text-sm text-[#1A1A1A]/70">
               No traveler reviews recorded for {destination.name} yet.
             </p>
           ) : (
             <div className="mt-4 space-y-4">
               {reviews.map((rev) => (
-                <article key={rev.id} className="rounded-xl border border-[#F2DCE6] bg-[#FFF8FB] p-4">
+                <article key={rev.id} className="rounded-xl border border-[#D6E2F5] bg-[#F5F8FD] p-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-[#24212A]">{rev.title}</h3>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#C13D79]">
-                      <Star className="h-3.5 w-3.5 fill-[#E88AB4]" />
+                    <h3 className="text-sm font-bold text-[#1A1A1A]">{rev.title}</h3>
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#006CE4]">
+                      <Star className="h-3.5 w-3.5 fill-[#8DBCF5]" />
                       {rev.rating}/5
                     </span>
                   </div>
-                  <p className="mt-1.5 text-sm text-[#24212A]/80">{rev.comment}</p>
+                  <p className="mt-1.5 text-sm text-[#1A1A1A]/80">{rev.comment}</p>
                 </article>
               ))}
             </div>
@@ -226,17 +226,17 @@ export function DestinationDetailsPage() {
         </div>
 
         <div className="roamora-card p-6">
-          <h2 className="font-display text-2xl font-bold text-[#24212A]">Share Your Experience</h2>
+          <h2 className="font-display text-2xl font-bold text-[#1A1A1A]">Share Your Experience</h2>
           {user ? (
             <form onSubmit={handleReviewSubmit} className="mt-4 space-y-3">
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-[#24212A]/75">
+                <label className="mb-1 block text-xs font-semibold uppercase text-[#1A1A1A]/75">
                   Rating
                 </label>
                 <select
                   value={reviewRating}
                   onChange={(e) => setReviewRating(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#F2DCE6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#D6E2F5] px-3 py-2 text-sm"
                 >
                   {[5, 4, 3, 2, 1].map((n) => (
                     <option key={n} value={n}>
@@ -246,7 +246,7 @@ export function DestinationDetailsPage() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-[#24212A]/75">
+                <label className="mb-1 block text-xs font-semibold uppercase text-[#1A1A1A]/75">
                   Headline
                 </label>
                 <input
@@ -254,12 +254,12 @@ export function DestinationDetailsPage() {
                   required
                   value={reviewTitle}
                   onChange={(e) => setReviewTitle(e.target.value)}
-                  className="w-full rounded-xl border border-[#F2DCE6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#D6E2F5] px-3 py-2 text-sm"
                   placeholder="Memorable autumn escape..."
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-[#24212A]/75">
+                <label className="mb-1 block text-xs font-semibold uppercase text-[#1A1A1A]/75">
                   Review
                 </label>
                 <textarea
@@ -267,11 +267,11 @@ export function DestinationDetailsPage() {
                   required
                   value={reviewComment}
                   onChange={(e) => setReviewComment(e.target.value)}
-                  className="w-full rounded-xl border border-[#F2DCE6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#D6E2F5] px-3 py-2 text-sm"
                 />
               </div>
               {reviewMessage && (
-                <p className="text-xs font-medium text-[#C13D79]">{reviewMessage}</p>
+                <p className="text-xs font-medium text-[#006CE4]">{reviewMessage}</p>
               )}
               <button
                 type="submit"
@@ -281,9 +281,9 @@ export function DestinationDetailsPage() {
               </button>
             </form>
           ) : (
-            <p className="mt-3 text-sm text-[#24212A]/75">
+            <p className="mt-3 text-sm text-[#1A1A1A]/75">
               Please{' '}
-              <Link to="/login" className="font-semibold text-[#C13D79] underline">
+              <Link to="/login" className="font-semibold text-[#006CE4] underline">
                 log in
               </Link>{' '}
               to submit a verified destination review.

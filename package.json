@@ -1,9 +1,9 @@
 {
-  "name": "roamora",
+  "name": "tripwise",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "ROAMORA — Your journey. Your story. Production-oriented travel booking platform.",
+  "description": "TripWise — Your journey. Your story. Production-oriented travel booking platform.",
   "scripts": {
     "dev": "concurrently -k -n web,api -c magenta,cyan \"npm run dev:web\" \"npm run dev:api\"",
     "dev:web": "vite",
@@ -26,6 +26,7 @@
     "helmet": "^8.1.0",
     "jspdf": "^2.5.2",
     "lucide-react": "^0.475.0",
+    "nodemailer": "^10.6.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.3.0",
@@ -39,6 +40,7 @@
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.0",
     "@types/node": "^22.13.10",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "@types/supertest": "^6.0.2",

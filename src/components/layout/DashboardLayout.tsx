@@ -17,19 +17,19 @@ export function DashboardLayout({
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
       isActive
-        ? 'bg-[#C13D79] text-white shadow-sm'
-        : 'text-[#24212A] hover:bg-[#F8C8DC]/50 hover:text-[#C13D79]'
+        ? 'bg-[#006CE4] text-white shadow-sm'
+        : 'text-[#1A1A1A] hover:bg-[#D6E6FC]/50 hover:text-[#006CE4]'
     }`;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="grid gap-8 lg:grid-cols-[240px_1fr]">
         <aside className="roamora-card h-fit p-4" aria-label="Dashboard Navigation">
-          <div className="mb-4 border-b border-[#F2DCE6] pb-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#C13D79]">
+          <div className="mb-4 border-b border-[#D6E2F5] pb-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#006CE4]">
               Traveler Workspace
             </p>
-            <p className="mt-1 truncate text-sm font-semibold text-[#24212A]">
+            <p className="mt-1 truncate text-sm font-semibold text-[#1A1A1A]">
               {profile?.full_name || profile?.email}
             </p>
           </div>
@@ -65,8 +65,8 @@ export function DashboardLayout({
 
         <main className="min-w-0">
           <header className="mb-6">
-            <h1 className="font-display text-3xl font-bold text-[#24212A] sm:text-4xl">{title}</h1>
-            {subtitle && <p className="mt-1 text-sm text-[#24212A]/75">{subtitle}</p>}
+            <h1 className="font-display text-3xl font-bold text-[#1A1A1A] sm:text-4xl">{title}</h1>
+            {subtitle && <p className="mt-1 text-sm text-[#1A1A1A]/75">{subtitle}</p>}
           </header>
           {children}
         </main>

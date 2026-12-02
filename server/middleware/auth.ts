@@ -1,4 +1,10 @@
 import type { Request, Response, NextFunction } from 'express';
+import { env } from '../config/env.js';
+import {
+  extractSessionTokenFromCookies,
+  isOwnerAuthConfigured,
+  verifyOwnerSessionToken,
+} from '../lib/ownerAuth.js';
 import { getSupabaseAdmin, getSupabaseAuthVerifier } from '../lib/supabaseAdmin.js';
 
 export interface AuthenticatedUser {
@@ -18,20 +24,40 @@ export async function requireAuth(
   next: NextFunction,
 ): Promise<void> {
   const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    res.status(401).json({ error: 'Authentication required. Provide a valid Bearer token.' });
+  const bearerToken = authHeader?.startsWith('Bearer ')
+    ? authHeader.slice('Bearer '.length).trim()
+    : '';
+  const cookieToken = extractSessionTokenFromCookies(req.headers.cookie);
+  const token = bearerToken || cookieToken;
+
+  if (!token) {
+    res.status(401).json({ error: 'Authentication required. Please log in with your email and password.' });
     return;
   }
 
-  const token = authHeader.slice('Bearer '.length).trim();
-  if (!token) {
-    res.status(401).json({ error: 'Authentication token is empty.' });
-    return;
+  if (isOwnerAuthConfigured()) {
+    const ownerUser = verifyOwnerSessionToken(token);
+    if (ownerUser) {
+      req.user = {
+        id: ownerUser.id,
+        email: ownerUser.email,
+        role: ownerUser.role,
+        fullName: ownerUser.fullName,
+      };
+      next();
+      return;
+    }
   }
 
   const verifier = getSupabaseAuthVerifier();
   const admin = getSupabaseAdmin();
   if (!verifier || !admin) {
+    if (isOwnerAuthConfigured()) {
+      res.status(401).json({
+        error: 'Invalid or expired authentication session. Please log in again.',
+      });
+      return;
+    }
     res.status(503).json({
       error: 'Supabase authentication is not configured on the server.',
       configured: false,
@@ -42,8 +68,20 @@ export async function requireAuth(
 
   try {
     const { data, error } = await verifier.auth.getUser(token);
-    if (error || !data?.user) {
-      res.status(401).json({ error: 'Invalid or expired authentication session.' });
+    if (error || !data?.user || !data.user.email || data.user.is_anonymous) {
+      res.status(401).json({
+        error: 'Valid email and password authentication is required to access TripWise.',
+      });
+      return;
+    }
+
+    if (
+      env.allowedLoginEmails.length > 0 &&
+      !env.allowedLoginEmails.includes(data.user.email.toLowerCase())
+    ) {
+      res.status(403).json({
+        error: 'Access is restricted to authorized account email addresses.',
+      });
       return;
     }
 

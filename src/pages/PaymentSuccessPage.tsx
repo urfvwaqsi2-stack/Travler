@@ -36,34 +36,34 @@ export function PaymentSuccessPage() {
         {payment?.status === 'complete' && payment.signature_verified ? (
           <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" aria-hidden="true" />
         ) : (
-          <Clock className="mx-auto h-12 w-12 text-[#C13D79]" aria-hidden="true" />
+          <Clock className="mx-auto h-12 w-12 text-[#006CE4]" aria-hidden="true" />
         )}
 
-        <h1 className="font-display text-3xl font-bold text-[#24212A]">
+        <h1 className="font-display text-3xl font-bold text-[#1A1A1A]">
           {payment?.status === 'complete'
             ? 'Payment Verified & Confirmed'
             : 'Awaiting Server Webhook Confirmation'}
         </h1>
 
-        <p className="text-sm text-[#24212A]/80">
-          ROAMORA never marks a booking paid from a browser redirect alone. Confirmation happens
+        <p className="text-sm text-[#1A1A1A]/80">
+          TripWise never marks a booking paid from a browser redirect alone. Confirmation happens
           only after the signed PayFast ITN webhook is verified on our server.
         </p>
 
         {payment && (
-          <div className="space-y-2 rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-4 text-left text-sm">
+          <div className="space-y-2 rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-4 text-left text-sm">
             <div className="flex justify-between">
-              <span className="text-[#24212A]/70">Server Payment Status:</span>
+              <span className="text-[#1A1A1A]/70">Server Payment Status:</span>
               <StatusBadge status={payment.status} />
             </div>
             <div className="flex justify-between">
-              <span className="text-[#24212A]/70">Amount:</span>
+              <span className="text-[#1A1A1A]/70">Amount:</span>
               <strong>
                 {payment.currency} {Number(payment.amount).toFixed(2)}
               </strong>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#24212A]/70">ITN Signature Verified:</span>
+              <span className="text-[#1A1A1A]/70">ITN Signature Verified:</span>
               <strong>{payment.signature_verified ? 'Yes' : 'Pending ITN'}</strong>
             </div>
           </div>

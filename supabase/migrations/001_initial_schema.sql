@@ -34,7 +34,7 @@ CREATE TRIGGER trg_profiles_updated_at
   BEFORE UPDATE ON public.profiles
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
--- Prevent non-service-role users from changing their own role
+-- Prevent non-service-role users from changing their own role or active status
 CREATE OR REPLACE FUNCTION public.prevent_self_role_escalation()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -42,11 +42,11 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 BEGIN
-  IF NEW.role IS DISTINCT FROM OLD.role THEN
+  IF NEW.role IS DISTINCT FROM OLD.role OR NEW.is_active IS DISTINCT FROM OLD.is_active THEN
     IF auth.role() <> 'service_role' AND NOT EXISTS (
       SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'
     ) THEN
-      RAISE EXCEPTION 'Insufficient privileges to modify role';
+      RAISE EXCEPTION 'Insufficient privileges to modify role or active status';
     END IF;
   END IF;
   RETURN NEW;

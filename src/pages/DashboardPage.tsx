@@ -53,35 +53,35 @@ export function DashboardPage() {
     >
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="roamora-card p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#C13D79]">Total Bookings</p>
-          <p className="mt-2 font-display text-4xl font-bold text-[#24212A]">{bookings.length}</p>
-          <p className="mt-1 text-xs text-[#24212A]/70">{confirmedCount} confirmed</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-[#006CE4]">Total Bookings</p>
+          <p className="mt-2 font-display text-4xl font-bold text-[#1A1A1A]">{bookings.length}</p>
+          <p className="mt-1 text-xs text-[#1A1A1A]/70">{confirmedCount} confirmed</p>
         </div>
         <div className="roamora-card p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#C13D79]">Saved Trips</p>
-          <p className="mt-2 font-display text-4xl font-bold text-[#24212A]">{itinerariesCount}</p>
-          <p className="mt-1 text-xs text-[#24212A]/70">Multi-city itineraries</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-[#006CE4]">Saved Trips</p>
+          <p className="mt-2 font-display text-4xl font-bold text-[#1A1A1A]">{itinerariesCount}</p>
+          <p className="mt-1 text-xs text-[#1A1A1A]/70">Multi-city itineraries</p>
         </div>
         <div className="roamora-card flex flex-col justify-between p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#C13D79]">Quick Actions</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-[#006CE4]">Quick Actions</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Link
               to="/flights"
-              className="inline-flex items-center gap-1 rounded-full bg-[#C13D79] px-3 py-1.5 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1 rounded-full bg-[#006CE4] px-3 py-1.5 text-xs font-semibold text-white"
             >
               <Plane className="h-3.5 w-3.5" aria-hidden="true" />
               Flights
             </Link>
             <Link
               to="/hotels"
-              className="inline-flex items-center gap-1 rounded-full bg-[#F8C8DC]/70 px-3 py-1.5 text-xs font-semibold text-[#24212A]"
+              className="inline-flex items-center gap-1 rounded-full bg-[#D6E6FC]/70 px-3 py-1.5 text-xs font-semibold text-[#1A1A1A]"
             >
-              <Building2 className="h-3.5 w-3.5 text-[#C13D79]" aria-hidden="true" />
+              <Building2 className="h-3.5 w-3.5 text-[#006CE4]" aria-hidden="true" />
               Hotels
             </Link>
             <Link
               to="/dashboard/trips"
-              className="inline-flex items-center gap-1 rounded-full border border-[#E88AB4] px-3 py-1.5 text-xs font-semibold text-[#C13D79]"
+              className="inline-flex items-center gap-1 rounded-full border border-[#8DBCF5] px-3 py-1.5 text-xs font-semibold text-[#006CE4]"
             >
               <Map className="h-3.5 w-3.5" aria-hidden="true" />
               Planner
@@ -93,13 +93,13 @@ export function DashboardPage() {
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <section className="roamora-card p-6">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-2xl font-bold text-[#24212A]">Recent Bookings</h2>
-            <Link to="/dashboard/bookings" className="text-xs font-semibold text-[#C13D79] hover:underline">
+            <h2 className="font-display text-2xl font-bold text-[#1A1A1A]">Recent Bookings</h2>
+            <Link to="/dashboard/bookings" className="text-xs font-semibold text-[#006CE4] hover:underline">
               View All
             </Link>
           </div>
           {bookings.length === 0 ? (
-            <div className="mt-4 rounded-xl bg-[#FFF8FB] p-5 text-sm text-[#24212A]/75">
+            <div className="mt-4 rounded-xl bg-[#F5F8FD] p-5 text-sm text-[#1A1A1A]/75">
               No reservations recorded yet. Search live flights or hotels to create your first
               booking.
             </div>
@@ -108,17 +108,17 @@ export function DashboardPage() {
               {bookings.slice(0, 4).map((b) => (
                 <li
                   key={b.id}
-                  className="flex items-center justify-between rounded-xl border border-[#F2DCE6] bg-[#FFF8FB] p-3.5"
+                  className="flex items-center justify-between rounded-xl border border-[#D6E2F5] bg-[#F5F8FD] p-3.5"
                 >
                   <div className="min-w-0">
                     <Link
                       to={`/dashboard/bookings/${b.id}`}
-                      className="flex items-center gap-1.5 truncate text-sm font-semibold text-[#24212A] hover:text-[#C13D79]"
+                      className="flex items-center gap-1.5 truncate text-sm font-semibold text-[#1A1A1A] hover:text-[#006CE4]"
                     >
-                      <Ticket className="h-4 w-4 shrink-0 text-[#C13D79]" aria-hidden="true" />
+                      <Ticket className="h-4 w-4 shrink-0 text-[#006CE4]" aria-hidden="true" />
                       {b.title}
                     </Link>
-                    <p className="text-xs text-[#24212A]/65">
+                    <p className="text-xs text-[#1A1A1A]/65">
                       {b.travel_start_date} · {b.currency} {Number(b.total_amount).toFixed(2)}
                     </p>
                   </div>
@@ -130,11 +130,11 @@ export function DashboardPage() {
         </section>
 
         <section className="roamora-card p-6">
-          <h2 className="font-display text-2xl font-bold text-[#24212A]">
+          <h2 className="font-display text-2xl font-bold text-[#1A1A1A]">
             Live API Integration Status
           </h2>
-          <p className="mt-1 text-xs text-[#24212A]/70">
-            Reported directly by the ROAMORA backend server (secrets remain hidden).
+          <p className="mt-1 text-xs text-[#1A1A1A]/70">
+            Reported directly by the TripWise backend server (secrets remain hidden).
           </p>
           <ul className="mt-4 space-y-2.5 text-sm">
             {[
@@ -146,7 +146,7 @@ export function DashboardPage() {
             ].map((item) => (
               <li
                 key={item.label}
-                className="flex items-center justify-between rounded-xl border border-[#F2DCE6] bg-[#FFF8FB] px-3.5 py-2.5"
+                className="flex items-center justify-between rounded-xl border border-[#D6E2F5] bg-[#F5F8FD] px-3.5 py-2.5"
               >
                 <span>{item.label}</span>
                 {item.ok ? (
@@ -155,7 +155,7 @@ export function DashboardPage() {
                     Configured
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#C13D79]">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#006CE4]">
                     <XCircle className="h-4 w-4" aria-hidden="true" />
                     Needs Env Setup
                   </span>

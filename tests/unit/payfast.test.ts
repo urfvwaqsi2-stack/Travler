@@ -10,7 +10,7 @@ describe('PayFast Signature & Verification', () => {
       m_payment_id: 'RM-12345678-abcd',
       pf_payment_id: '1089250',
       payment_status: 'COMPLETE',
-      item_name: 'ROAMORA Flight JFK to CDG',
+      item_name: 'TripWise Flight JFK to CDG',
       amount_gross: '1250.00',
       amount_fee: '-28.75',
       amount_net: '1221.25',

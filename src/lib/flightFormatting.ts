@@ -6,57 +6,49 @@ import {
 } from '../../shared/travelCatalog';
 
 const DESTINATION_PHOTOS: Record<string, { imageUrl: string; label: string }> = {
-  DXB: {
-    imageUrl: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80',
-    label: 'Dubai skyline & Emirates Terminal 3 hub',
-  },
-  DWC: {
-    imageUrl: 'https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1200&q=80',
-    label: 'Dubai South & Arabian Gulf skyline',
-  },
-  AUH: {
-    imageUrl: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80',
-    label: 'Abu Dhabi coastal horizon',
-  },
   ISB: {
     imageUrl: 'https://images.unsplash.com/photo-1622547748225-3fc4abd2cca0?auto=format&fit=crop&w=1200&q=80',
-    label: 'Islamabad Margalla Hills gateway',
+    label: 'Islamabad Margalla Hills & International Airport (ISB)',
   },
   LHE: {
     imageUrl: 'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=1200&q=80',
-    label: 'Lahore Mughal heritage & aviation gateway',
+    label: 'Lahore Mughal heritage & Allama Iqbal International (LHE)',
   },
   KHI: {
+    imageUrl: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80',
+    label: 'Karachi Arabian Sea & Jinnah International (KHI)',
+  },
+  PEW: {
+    imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
+    label: 'Peshawar & Swat Valley gateway (PEW)',
+  },
+  KDU: {
+    imageUrl: 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1200&q=80',
+    label: 'Skardu & Karakoram mountain approach (KDU)',
+  },
+  GIL: {
+    imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80',
+    label: 'Gilgit & Hunza Valley approach (GIL)',
+  },
+  MUX: {
+    imageUrl: 'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=1200&q=80',
+    label: 'Multan heritage city & airport (MUX)',
+  },
+  UET: {
+    imageUrl: 'https://images.unsplash.com/photo-1556388158-158ea5ccacbd?auto=format&fit=crop&w=1200&q=80',
+    label: 'Quetta highlands & airport (UET)',
+  },
+  SKT: {
     imageUrl: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80',
-    label: 'Karachi Arabian Sea aviation hub',
+    label: 'Sialkot International Airport (SKT)',
   },
-  DEL: {
-    imageUrl: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80',
-    label: 'New Delhi monuments & Indira Gandhi International (DEL)',
+  LYP: {
+    imageUrl: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80',
+    label: 'Faisalabad International Airport (LYP)',
   },
-  BOM: {
-    imageUrl: 'https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?auto=format&fit=crop&w=1200&q=80',
-    label: 'Mumbai Marine Drive & Chhatrapati Shivaji Maharaj International (BOM)',
-  },
-  CDG: {
-    imageUrl: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=80',
-    label: 'Paris Charles de Gaulle & Eiffel skyline',
-  },
-  JFK: {
-    imageUrl: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1200&q=80',
-    label: 'New York JFK & Manhattan skyline',
-  },
-  LHR: {
-    imageUrl: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80',
-    label: 'London Heathrow & Thames bridges',
-  },
-  CPT: {
-    imageUrl: 'https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=1200&q=80',
-    label: 'Cape Town & Table Mountain',
-  },
-  NRT: {
-    imageUrl: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80',
-    label: 'Tokyo & Kyoto cultural gateway',
+  GWD: {
+    imageUrl: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80',
+    label: 'Gwadar Arabian Sea coast (GWD)',
   },
 };
 

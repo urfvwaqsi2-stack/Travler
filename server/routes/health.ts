@@ -6,7 +6,7 @@ export const healthRouter = Router();
 healthRouter.get('/', (_req, res) => {
   res.json({
     ok: true,
-    service: 'roamora-api',
+    service: 'tripwise-api',
     timestamp: new Date().toISOString(),
     providers: getProviderStatus(),
   });

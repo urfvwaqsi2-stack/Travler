@@ -1,6 +1,8 @@
 import dotenv from 'dotenv';
 
-dotenv.config();
+if (!process.env.VITEST) {
+  dotenv.config();
+}
 
 export const env = {
   port: Number(process.env.PORT || 4000),
@@ -25,6 +27,25 @@ export const env = {
   payfastSandbox: (process.env.PAYFAST_SANDBOX || 'true').toLowerCase() !== 'false',
 
   openRouteServiceApiKey: process.env.OPENROUTESERVICE_API_KEY || '',
+
+  allowedLoginEmails: (process.env.ALLOWED_LOGIN_EMAILS || '')
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean),
+
+  ownerEmail: (process.env.OWNER_EMAIL || '').trim().toLowerCase(),
+  ownerPasswordHash: process.env.OWNER_PASSWORD_HASH || '',
+  authSessionSecret: process.env.AUTH_SESSION_SECRET || '',
+  resendApiKey: process.env.RESEND_API_KEY || '',
+  authFromEmail: process.env.AUTH_FROM_EMAIL || 'TripWise Auth <onboarding@resend.dev>',
+  smtpUser: (process.env.SMTP_USER || '').trim(),
+  smtpPass: process.env.SMTP_PASS || '',
+  smtpHost: process.env.SMTP_HOST || ((process.env.SMTP_USER || '').trim() ? 'smtp.gmail.com' : ''),
+  smtpPort: Number(process.env.SMTP_PORT || 587),
+  smtpSecure:
+    (process.env.SMTP_SECURE || '').toLowerCase() === 'true' ||
+    Number(process.env.SMTP_PORT || 587) === 465,
+  smtpFrom: process.env.SMTP_FROM || process.env.AUTH_FROM_EMAIL || '',
 };
 
 export function getProviderStatus() {

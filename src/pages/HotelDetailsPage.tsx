@@ -13,8 +13,8 @@ export function HotelDetailsPage() {
     return (
       <div className="mx-auto max-w-4xl px-4 py-14 text-center">
         <div className="roamora-card p-8">
-          <h1 className="font-display text-3xl font-bold text-[#24212A]">Property Not Found</h1>
-          <p className="mt-2 text-sm text-[#24212A]/75">
+          <h1 className="font-display text-3xl font-bold text-[#1A1A1A]">Property Not Found</h1>
+          <p className="mt-2 text-sm text-[#1A1A1A]/75">
             Live hotel offers must be searched via the Amadeus Hotel Search page so availability and
             pricing stay verified.
           </p>
@@ -45,29 +45,29 @@ export function HotelDetailsPage() {
 
         <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[2fr_1fr]">
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#C13D79]">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#006CE4]">
               <span className="inline-flex items-center gap-1">
                 <MapPin className="h-4 w-4" aria-hidden="true" />
                 {sampleHotel.address}
               </span>
               <span className="inline-flex items-center gap-1">
-                <Star className="h-4 w-4 fill-[#E88AB4]" aria-hidden="true" />
+                <Star className="h-4 w-4 fill-[#8DBCF5]" aria-hidden="true" />
                 {sampleHotel.star_rating.toFixed(1)}
               </span>
             </div>
 
-            <h1 className="font-display text-4xl font-bold text-[#24212A]">{sampleHotel.name}</h1>
-            <p className="text-sm leading-relaxed text-[#24212A]/80">{sampleHotel.description}</p>
+            <h1 className="font-display text-4xl font-bold text-[#1A1A1A]">{sampleHotel.name}</h1>
+            <p className="text-sm leading-relaxed text-[#1A1A1A]/80">{sampleHotel.description}</p>
 
             <div>
-              <h2 className="font-display text-2xl font-bold text-[#24212A]">Amenities</h2>
+              <h2 className="font-display text-2xl font-bold text-[#1A1A1A]">Amenities</h2>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                 {sampleHotel.facilities.map((facility) => (
                   <li
                     key={facility}
-                    className="flex items-center gap-2 rounded-xl border border-[#F2DCE6] bg-[#FFF8FB] px-3.5 py-2 text-sm"
+                    className="flex items-center gap-2 rounded-xl border border-[#D6E2F5] bg-[#F5F8FD] px-3.5 py-2 text-sm"
                   >
-                    <Check className="h-4 w-4 text-[#C13D79]" aria-hidden="true" />
+                    <Check className="h-4 w-4 text-[#006CE4]" aria-hidden="true" />
                     {facility}
                   </li>
                 ))}
@@ -76,21 +76,21 @@ export function HotelDetailsPage() {
 
             <SetupNotice
               title="Sample Showcase Only — Live Booking Requires Amadeus Hotel API"
-              message="This card illustrates ROAMORA's hotel detail layout using clearly labeled sample data. To check real room availability, live nightly prices, and book a confirmed stay in this city, launch a live search."
+              message="This card illustrates TripWise's hotel detail layout using clearly labeled sample data. To check real room availability, live nightly prices, and book a confirmed stay in this city, launch a live search."
               requiredEnv={['AMADEUS_CLIENT_ID', 'AMADEUS_CLIENT_SECRET']}
               provider="amadeus"
             />
           </div>
 
-          <aside className="h-fit space-y-4 rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-6">
+          <aside className="h-fit space-y-4 rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-6">
             <SampleBadge label="Illustrative Sample Rate" />
             <div>
-              <p className="text-xs uppercase text-[#24212A]/65">Sample Nightly Rate</p>
-              <p className="font-display text-4xl font-bold text-[#24212A]">
+              <p className="text-xs uppercase text-[#1A1A1A]/65">Sample Nightly Rate</p>
+              <p className="font-display text-4xl font-bold text-[#1A1A1A]">
                 {sampleHotel.currency} {sampleHotel.sample_nightly_rate}
               </p>
             </div>
-            <p className="text-xs text-[#24212A]/75">{sampleHotel.cancellation_policy}</p>
+            <p className="text-xs text-[#1A1A1A]/75">{sampleHotel.cancellation_policy}</p>
             <Link
               to={`/hotels?cityCode=${sampleHotel.city_code}`}
               className="roamora-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold"

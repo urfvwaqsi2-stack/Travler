@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, MessageSquare, Send } from 'lucide-react';
 import { contactInquirySchema } from '../../shared/schemas';
+import { WHATSAPP_OFFICIAL_URL, WhatsAppIcon } from '../components/common/FloatingWhatsApp';
 import { SetupNotice } from '../components/common/SetupNotice';
 import { ApiError, apiRequest } from '../lib/api';
 
@@ -54,15 +55,41 @@ export function ContactPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="text-center">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#C13D79]">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#006CE4]">
           Concierge Support
         </span>
-        <h1 className="mt-2 font-display text-4xl font-bold text-[#24212A] sm:text-5xl">
-          Contact ROAMORA
+        <h1 className="mt-2 font-display text-4xl font-bold text-[#1A1A1A] sm:text-5xl">
+          Contact TripWise
         </h1>
-        <p className="mt-2 text-sm text-[#24212A]/75">
+        <p className="mt-2 text-sm text-[#1A1A1A]/75">
           Questions about bookings, itinerary planning, or provider integrations? Reach our team.
         </p>
+      </div>
+
+      {/* Direct WhatsApp & Designer Contact Banner (number hidden — opens official WhatsApp) */}
+      <div className="roamora-card mt-6 flex flex-wrap items-center justify-between gap-4 border-[#8DBCF5] bg-[#F5F8FD] p-5">
+        <div className="space-y-1">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#006CE4]">
+            Direct Pakistan Support · Designed by IIUIAINS
+          </p>
+          <p className="font-display text-2xl font-bold text-[#1A1A1A]">
+            Official WhatsApp Support — Reports & Encouragement
+          </p>
+          <p className="text-xs text-[#1A1A1A]/75">
+            Click the WhatsApp icon to connect directly on official WhatsApp to send a report or
+            words of encouragement.
+          </p>
+        </div>
+        <a
+          href={WHATSAPP_OFFICIAL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open WhatsApp for report or encouragement"
+          className="inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-5 py-3 text-xs font-bold text-white shadow hover:bg-[#1EBE5D]"
+        >
+          <WhatsAppIcon className="h-5 w-5" />
+          WhatsApp (Report & Encouragement)
+        </a>
       </div>
 
       <div className="roamora-card mt-8 p-6 sm:p-8">
@@ -80,7 +107,7 @@ export function ContactPage() {
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase text-[#24212A]/75">
+              <label className="mb-1 block text-xs font-semibold uppercase text-[#1A1A1A]/75">
                 Full Name
               </label>
               <input
@@ -88,13 +115,13 @@ export function ContactPage() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl border border-[#F2DCE6] px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#D6E2F5] px-3.5 py-2.5 text-sm"
                 placeholder="Sophia Sterling"
               />
             </div>
             <div>
-              <label className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase text-[#24212A]/75">
-                <Mail className="h-3.5 w-3.5 text-[#C13D79]" aria-hidden="true" />
+              <label className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase text-[#1A1A1A]/75">
+                <Mail className="h-3.5 w-3.5 text-[#006CE4]" aria-hidden="true" />
                 Email Address
               </label>
               <input
@@ -102,14 +129,14 @@ export function ContactPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-[#F2DCE6] px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#D6E2F5] px-3.5 py-2.5 text-sm"
                 placeholder="you@example.com"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase text-[#24212A]/75">
+            <label className="mb-1 block text-xs font-semibold uppercase text-[#1A1A1A]/75">
               Subject
             </label>
             <input
@@ -117,14 +144,14 @@ export function ContactPage() {
               required
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="w-full rounded-xl border border-[#F2DCE6] px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#D6E2F5] px-3.5 py-2.5 text-sm"
               placeholder="Booking assistance or multi-city inquiry"
             />
           </div>
 
           <div>
-            <label className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase text-[#24212A]/75">
-              <MessageSquare className="h-3.5 w-3.5 text-[#C13D79]" aria-hidden="true" />
+            <label className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase text-[#1A1A1A]/75">
+              <MessageSquare className="h-3.5 w-3.5 text-[#006CE4]" aria-hidden="true" />
               Message
             </label>
             <textarea
@@ -132,7 +159,7 @@ export function ContactPage() {
               required
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full rounded-xl border border-[#F2DCE6] px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#D6E2F5] px-3.5 py-2.5 text-sm"
               placeholder="Share your travel dates, booking reference, or question..."
             />
           </div>

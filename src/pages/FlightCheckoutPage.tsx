@@ -46,7 +46,7 @@ export function FlightCheckoutPage() {
       familyName: profile?.full_name?.split(' ').slice(1).join(' ') || '',
       bornOn: '1995-05-15',
       email: user?.email || '',
-      phoneNumber: '+12125550199',
+      phoneNumber: '+923001234567',
       gender: 'f',
     },
   ]);
@@ -67,7 +67,7 @@ export function FlightCheckoutPage() {
             familyName: '',
             bornOn: '1995-01-01',
             email: user?.email || '',
-            phoneNumber: '+12125550199',
+            phoneNumber: '+923001234567',
             gender: 'f',
           }),
         );
@@ -113,7 +113,7 @@ export function FlightCheckoutPage() {
       <div className="mx-auto max-w-3xl px-4 py-14 text-center">
         <div className="roamora-card p-8">
           <h1 className="font-display text-3xl font-bold">No Flight Offer Selected</h1>
-          <p className="mt-2 text-sm text-[#24212A]/75">
+          <p className="mt-2 text-sm text-[#1A1A1A]/75">
             Search live flights and choose an airline offer to begin checkout.
           </p>
           <Link
@@ -129,8 +129,8 @@ export function FlightCheckoutPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="font-display text-4xl font-bold text-[#24212A]">Flight Booking Checkout</h1>
-      <p className="mt-1 text-sm text-[#24212A]/75">
+      <h1 className="font-display text-4xl font-bold text-[#1A1A1A]">Flight Booking Checkout</h1>
+      <p className="mt-1 text-sm text-[#1A1A1A]/75">
         Offer is revalidated directly with Duffel before creating your airline reservation.
       </p>
 
@@ -147,10 +147,10 @@ export function FlightCheckoutPage() {
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[2fr_1fr]">
         <form onSubmit={handleBook} className="roamora-card space-y-6 p-6">
-          <h2 className="font-display text-2xl font-bold text-[#24212A]">Passenger Details</h2>
+          <h2 className="font-display text-2xl font-bold text-[#1A1A1A]">Passenger Details</h2>
           {passengers.map((p, idx) => (
-            <div key={idx} className="space-y-3 rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#C13D79]">
+            <div key={idx} className="space-y-3 rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#006CE4]">
                 Passenger {idx + 1}
               </p>
               <div className="grid gap-3 sm:grid-cols-3">
@@ -159,7 +159,7 @@ export function FlightCheckoutPage() {
                   onChange={(e) =>
                     updatePassenger(idx, { title: e.target.value as PassengerFormState['title'] })
                   }
-                  className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                  className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
                 >
                   <option value="ms">Ms</option>
                   <option value="mrs">Mrs</option>
@@ -173,7 +173,7 @@ export function FlightCheckoutPage() {
                   placeholder="Given Name"
                   value={p.givenName}
                   onChange={(e) => updatePassenger(idx, { givenName: e.target.value })}
-                  className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                  className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
                 />
                 <input
                   type="text"
@@ -181,7 +181,7 @@ export function FlightCheckoutPage() {
                   placeholder="Family Name"
                   value={p.familyName}
                   onChange={(e) => updatePassenger(idx, { familyName: e.target.value })}
-                  className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                  className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
                 />
               </div>
               <div className="grid gap-3 sm:grid-cols-3">
@@ -190,12 +190,12 @@ export function FlightCheckoutPage() {
                   required
                   value={p.bornOn}
                   onChange={(e) => updatePassenger(idx, { bornOn: e.target.value })}
-                  className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                  className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
                 />
                 <select
                   value={p.gender}
                   onChange={(e) => updatePassenger(idx, { gender: e.target.value as 'm' | 'f' })}
-                  className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                  className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
                 >
                   <option value="f">Female</option>
                   <option value="m">Male</option>
@@ -203,10 +203,10 @@ export function FlightCheckoutPage() {
                 <input
                   type="tel"
                   required
-                  placeholder="+12125550199"
+                  placeholder="+92 300 1234567"
                   value={p.phoneNumber}
                   onChange={(e) => updatePassenger(idx, { phoneNumber: e.target.value })}
-                  className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                  className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
                 />
               </div>
               <input
@@ -215,7 +215,7 @@ export function FlightCheckoutPage() {
                 placeholder="Passenger Email"
                 value={p.email}
                 onChange={(e) => updatePassenger(idx, { email: e.target.value })}
-                className="w-full rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
               />
             </div>
           ))}
@@ -236,43 +236,48 @@ export function FlightCheckoutPage() {
         </form>
 
         <aside className="roamora-card h-fit space-y-4 p-6">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#C13D79]">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#006CE4]">
             <Plane className="h-4 w-4" aria-hidden="true" />
             Offer Summary
           </div>
           {revalidating ? (
-            <p className="text-sm text-[#24212A]/70">Revalidating live fare...</p>
+            <p className="text-sm text-[#1A1A1A]/70">Revalidating live fare...</p>
           ) : offer ? (
             <>
-              <h2 className="font-display text-2xl font-bold text-[#24212A]">{offer.ownerName}</h2>
-              <p className="text-xs text-[#24212A]/75">{offer.baggageSummary}</p>
-              <p className="text-xs text-[#24212A]/75">{offer.cancellationSummary}</p>
-              <div className="border-t border-[#F2DCE6] pt-3">
-                <p className="text-xs uppercase text-[#24212A]/65">Revalidated Total</p>
-                <p className="font-display text-3xl font-bold text-[#C13D79]">
+              <h2 className="font-display text-2xl font-bold text-[#1A1A1A]">{offer.ownerName}</h2>
+              {offer.slices?.[0] && (
+                <p className="rounded-xl bg-[#F5F8FD] px-3 py-2 text-xs font-bold text-[#003580]">
+                  From {offer.slices[0].originIata} → To {offer.slices[0].destinationIata}
+                </p>
+              )}
+              <p className="text-xs text-[#1A1A1A]/75">{offer.baggageSummary}</p>
+              <p className="text-xs text-[#1A1A1A]/75">{offer.cancellationSummary}</p>
+              <div className="border-t border-[#D6E2F5] pt-3">
+                <p className="text-xs uppercase text-[#1A1A1A]/65">Revalidated Total</p>
+                <p className="font-display text-3xl font-bold text-[#006CE4]">
                   {offer.currency} {offer.totalAmount.toFixed(2)}
                 </p>
               </div>
             </>
           ) : (
-            <p className="text-sm text-[#24212A]/70">Offer ID: {offerId}</p>
+            <p className="text-sm text-[#1A1A1A]/70">Offer ID: {offerId}</p>
           )}
-          <div className="flex items-start gap-2 rounded-xl bg-[#FFF8FB] p-3 text-xs text-[#24212A]/75">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#C13D79]" aria-hidden="true" />
+          <div className="flex items-start gap-2 rounded-xl bg-[#F5F8FD] p-3 text-xs text-[#1A1A1A]/75">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#006CE4]" aria-hidden="true" />
             <span>
               Reservations are only confirmed after live provider creation and PayFast ITN payment
               verification.
             </span>
           </div>
           {selectedPilot && (
-            <div className="rounded-xl border border-[#F2DCE6] bg-[#FFF8FB] p-3 text-xs">
-              <p className="font-bold uppercase tracking-wider text-[#C13D79]">
+            <div className="rounded-xl border border-[#D6E2F5] bg-[#F5F8FD] p-3 text-xs">
+              <p className="font-bold uppercase tracking-wider text-[#006CE4]">
                 Preferred Pilot Note
               </p>
-              <p className="mt-1 font-semibold text-[#24212A]">
+              <p className="mt-1 font-semibold text-[#1A1A1A]">
                 {selectedPilot.name} ({selectedPilot.pronouns})
               </p>
-              <p className="text-[#24212A]/75">
+              <p className="text-[#1A1A1A]/75">
                 {selectedPilot.yearsExperience} yrs · {selectedPilot.flightHoursLogged} ·{' '}
                 {selectedPilot.airlineName}
               </p>

@@ -29,22 +29,38 @@ export class ApiError extends Error {
   }
 }
 
+export const OWNER_TOKEN_STORAGE_KEY = 'roamora_owner_token';
+
 export async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
   const headers = new Headers(options.headers || {});
   if (!headers.has('Content-Type') && options.body && typeof options.body === 'string') {
     headers.set('Content-Type', 'application/json');
   }
 
-  if (supabase) {
+  let tokenSet = headers.has('Authorization');
+  if (supabase && !tokenSet) {
     const { data } = await supabase.auth.getSession();
     const token = data.session?.access_token;
-    if (token && !headers.has('Authorization')) {
+    if (token) {
       headers.set('Authorization', `Bearer ${token}`);
+      tokenSet = true;
+    }
+  }
+
+  if (!tokenSet) {
+    try {
+      const ownerToken = sessionStorage.getItem(OWNER_TOKEN_STORAGE_KEY);
+      if (ownerToken) {
+        headers.set('Authorization', `Bearer ${ownerToken}`);
+      }
+    } catch {
+      // Ignore storage access errors
     }
   }
 
   const response = await fetch(path, {
     ...options,
+    credentials: 'include',
     headers,
   });
 

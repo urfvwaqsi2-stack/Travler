@@ -15,14 +15,14 @@ export function DestinationCard({ destination }: { destination: DestinationRecor
         />
         <div className="absolute left-3 top-3 flex items-center gap-2">
           {destination.is_sample && <SampleBadge label="Sample Guide" />}
-          <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-bold text-[#24212A]">
+          <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-bold text-[#1A1A1A]">
             {destination.iata_city_code}
           </span>
         </div>
       </div>
 
       <div className="p-5">
-        <div className="flex items-center justify-between text-xs font-medium text-[#C13D79]">
+        <div className="flex items-center justify-between text-xs font-medium text-[#006CE4]">
           <span className="inline-flex items-center gap-1">
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
             {destination.country}
@@ -30,21 +30,21 @@ export function DestinationCard({ destination }: { destination: DestinationRecor
           <span>{destination.region}</span>
         </div>
 
-        <h3 className="mt-1.5 font-display text-2xl font-bold text-[#24212A]">
+        <h3 className="mt-1.5 font-display text-2xl font-bold text-[#1A1A1A]">
           {destination.name}
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-sm text-[#24212A]/75">{destination.tagline}</p>
+        <p className="mt-1.5 line-clamp-2 text-sm text-[#1A1A1A]/75">{destination.tagline}</p>
 
-        <div className="mt-4 flex items-center justify-between border-t border-[#F2DCE6] pt-3">
-          <div className="text-xs text-[#24212A]/70">
+        <div className="mt-4 flex items-center justify-between border-t border-[#D6E2F5] pt-3">
+          <div className="text-xs text-[#1A1A1A]/70">
             Sample daily budget:{' '}
-            <strong className="text-[#24212A]">
+            <strong className="text-[#1A1A1A]">
               {destination.currency} {destination.sample_daily_budget}
             </strong>
           </div>
           <Link
             to={`/destinations/${destination.slug}`}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#C13D79] hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[#006CE4] hover:underline"
           >
             Explore
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

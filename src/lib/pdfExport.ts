@@ -26,16 +26,16 @@ export function buildItineraryPdf(itinerary: PrintableItinerary): jsPDF {
   const pageWidth = doc.internal.pageSize.getWidth();
   let y = 52;
 
-  // Brand Header Band
-  doc.setFillColor(248, 200, 220); // #F8C8DC
+  // Brand Header Band (Booking.com Blue)
+  doc.setFillColor(235, 243, 255); // #EBF3FF
   doc.rect(0, 0, pageWidth, 88, 'F');
 
-  doc.setTextColor(193, 61, 121); // #C13D79
+  doc.setTextColor(0, 53, 128); // #003580
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(22);
-  doc.text('ROAMORA', 40, 40);
+  doc.text('TripWise', 40, 40);
 
-  doc.setTextColor(36, 33, 42); // #24212A
+  doc.setTextColor(26, 26, 26); // #1A1A1A
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
   doc.text('Your journey. Your story.', 40, 58);
@@ -46,7 +46,7 @@ export function buildItineraryPdf(itinerary: PrintableItinerary): jsPDF {
   // Itinerary Title
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(18);
-  doc.setTextColor(36, 33, 42);
+  doc.setTextColor(26, 26, 26);
   doc.text(itinerary.title, 40, y);
   y += 20;
 
@@ -72,13 +72,13 @@ export function buildItineraryPdf(itinerary: PrintableItinerary): jsPDF {
   }
 
   // Divider
-  doc.setDrawColor(232, 138, 180);
+  doc.setDrawColor(141, 188, 245);
   doc.line(40, y, pageWidth - 40, y);
   y += 22;
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(13);
-  doc.setTextColor(193, 61, 121);
+  doc.setTextColor(0, 108, 228);
   doc.text(`Itinerary Stops (${itinerary.itinerary_stops.length})`, 40, y);
   y += 20;
 
@@ -90,7 +90,7 @@ export function buildItineraryPdf(itinerary: PrintableItinerary): jsPDF {
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(12);
-    doc.setTextColor(36, 33, 42);
+    doc.setTextColor(26, 26, 26);
     doc.text(`${index + 1}. ${stop.title} — ${stop.location_name}`, 40, y);
     y += 15;
 

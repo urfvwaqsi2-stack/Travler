@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import { Router } from 'express';
-import { paymentInitiateSchema } from '../../shared/schemas.js';
+import { bankPaymentSchema, paymentInitiateSchema } from '../../shared/schemas.js';
 import { env } from '../config/env.js';
 import { recordAuditLog } from '../lib/audit.js';
 import { getSupabaseAdmin } from '../lib/supabaseAdmin.js';
@@ -85,7 +85,7 @@ paymentsRouter.post(
       const form = buildPayFastCheckoutForm({
         merchantPaymentId,
         amount: Number(booking.total_amount),
-        itemName: `ROAMORA: ${booking.title}`,
+        itemName: `TripWise: ${booking.title}`,
         itemDescription: booking.summary,
         customerEmail: req.user!.email,
         customerFirstName: req.user!.fullName,
@@ -237,6 +237,122 @@ paymentsRouter.post('/payfast/notify', async (req, res, next) => {
     next(err);
   }
 });
+
+paymentsRouter.post(
+  '/bank/submit',
+  requireAuth,
+  bookingRateLimiter,
+  async (req: AuthenticatedRequest, res, next) => {
+    try {
+      const input = bankPaymentSchema.parse(req.body);
+      const admin = getSupabaseAdmin();
+      if (!admin) {
+        throw new AppError('Database not configured', 503, 'SUPABASE_NOT_CONFIGURED');
+      }
+
+      const { data: booking, error: bookingErr } = await admin
+        .from('bookings')
+        .select('*')
+        .eq('id', input.bookingId)
+        .maybeSingle();
+
+      if (bookingErr) {
+        throw new AppError(bookingErr.message, 500, 'DB_ERROR');
+      }
+      if (!booking) {
+        throw new AppError('Booking not found', 404, 'BOOKING_NOT_FOUND');
+      }
+      if (booking.user_id !== req.user!.id && req.user!.role !== 'admin') {
+        throw new AppError('You do not own this booking.', 403, 'FORBIDDEN');
+      }
+      if (booking.status === 'cancelled' || booking.status === 'refunded') {
+        throw new AppError('Cannot record bank payment for a cancelled booking.', 400, 'BOOKING_CANCELLED');
+      }
+
+      const { data: existingPaid } = await admin
+        .from('payments')
+        .select('id, status')
+        .eq('booking_id', booking.id)
+        .eq('status', 'complete')
+        .maybeSingle();
+
+      if (existingPaid || booking.status === 'confirmed') {
+        throw new AppError(
+          'This booking has already been paid and confirmed.',
+          409,
+          'DUPLICATE_PAYMENT_PREVENTED',
+        );
+      }
+
+      const merchantPaymentId = `BNK-${booking.id.slice(0, 8)}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+      const bankSummary = {
+        method: 'online_bank' as const,
+        bankCode: input.bankCode,
+        bankName: input.bankName,
+        channel: input.channel,
+        accountHolderName: input.accountHolderName,
+        accountLast4: input.accountLast4 || undefined,
+        transactionReference: input.transactionReference,
+        status: 'pending_bank_verification' as const,
+        paidAt: new Date().toISOString(),
+      };
+
+      const { data: paymentRow, error: paymentErr } = await admin
+        .from('payments')
+        .insert({
+          booking_id: booking.id,
+          user_id: req.user!.id,
+          gateway: 'online_bank',
+          merchant_payment_id: merchantPaymentId,
+          gateway_payment_id: input.transactionReference,
+          amount: Number(booking.total_amount),
+          currency: booking.currency || 'PKR',
+          status: 'pending',
+          raw_payload: bankSummary,
+        })
+        .select()
+        .single();
+
+      if (paymentErr) {
+        throw new AppError(`Failed to record bank payment: ${paymentErr.message}`, 500, 'DB_ERROR');
+      }
+
+      const currentMetadata =
+        booking.metadata && typeof booking.metadata === 'object' ? booking.metadata : {};
+      await admin
+        .from('bookings')
+        .update({
+          metadata: {
+            ...currentMetadata,
+            bankPayment: bankSummary,
+          },
+        })
+        .eq('id', booking.id);
+
+      await recordAuditLog({
+        actorId: req.user!.id,
+        actorEmail: req.user!.email,
+        action: 'payment.bank_submitted',
+        resourceType: 'payment',
+        resourceId: paymentRow.id,
+        details: {
+          booking_id: booking.id,
+          bank_code: input.bankCode,
+          channel: input.channel,
+          tid: input.transactionReference,
+        },
+        ipAddress: req.ip,
+      });
+
+      res.status(201).json({
+        payment: paymentRow,
+        bankPayment: bankSummary,
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
 
 paymentsRouter.get('/:id/status', requireAuth, async (req: AuthenticatedRequest, res, next) => {
   try {

@@ -30,6 +30,9 @@ export function HotelsSearchPage() {
   const navigate = useNavigate();
 
   const [offers, setOffers] = useState<LiveHotelOffer[]>([]);
+  const [hotelRegionFilter, setHotelRegionFilter] = useState<
+    'ALL' | 'Federal & North' | 'Punjab' | 'Sindh'
+  >('ALL');
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +43,7 @@ export function HotelsSearchPage() {
   } | null>(null);
 
   const initialValues: Partial<HotelSearchInput> = {
-    cityCode: searchParams.get('cityCode') || 'PAR',
+    cityCode: searchParams.get('cityCode') || 'ISB',
     checkInDate:
       searchParams.get('checkInDate') ||
       new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
@@ -104,15 +107,15 @@ export function HotelsSearchPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="roamora-gradient rounded-3xl border border-[#F2DCE6] p-6 sm:p-10">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C13D79]">
+      <div className="roamora-gradient rounded-3xl border border-[#D6E2F5] p-6 sm:p-10">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#006CE4]">
           <Building2 className="h-4 w-4" aria-hidden="true" />
           Amadeus Self-Service Hotels
         </div>
-        <h1 className="mt-2 font-display text-4xl font-bold text-[#24212A] sm:text-5xl">
+        <h1 className="mt-2 font-display text-4xl font-bold text-[#1A1A1A] sm:text-5xl">
           Search Live Accommodation
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[#24212A]/80">
+        <p className="mt-2 max-w-2xl text-sm text-[#1A1A1A]/80">
           Availability, room types, cancellation deadlines, and pricing are retrieved live from the
           accommodation provider.
         </p>
@@ -138,13 +141,13 @@ export function HotelsSearchPage() {
         )}
 
         {loading && (
-          <div className="roamora-card p-10 text-center text-sm font-medium text-[#C13D79]">
+          <div className="roamora-card p-10 text-center text-sm font-medium text-[#006CE4]">
             Checking real-time room availability via Amadeus...
           </div>
         )}
 
         {!loading && searched && !setupInfo && !error && offers.length === 0 && (
-          <div className="roamora-card p-10 text-center text-sm text-[#24212A]/75">
+          <div className="roamora-card p-10 text-center text-sm text-[#1A1A1A]/75">
             No live available rooms returned for {initialValues.cityCode} on these dates.
           </div>
         )}
@@ -157,22 +160,22 @@ export function HotelsSearchPage() {
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   Provider Confirmed Available
                 </span>
-                <span className="inline-flex items-center gap-1 text-xs text-[#24212A]/70">
-                  <MapPin className="h-3.5 w-3.5 text-[#C13D79]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 text-xs text-[#1A1A1A]/70">
+                  <MapPin className="h-3.5 w-3.5 text-[#006CE4]" aria-hidden="true" />
                   {offer.cityCode} {offer.address ? `· ${offer.address}` : ''}
                 </span>
               </div>
-              <h2 className="font-display text-2xl font-bold text-[#24212A]">{offer.hotelName}</h2>
-              <p className="text-sm font-semibold text-[#C13D79]">{offer.roomType}</p>
-              <p className="text-xs text-[#24212A]/75">{offer.roomDescription}</p>
-              <p className="text-xs text-[#24212A]/70">{offer.cancellationPolicy}</p>
+              <h2 className="font-display text-2xl font-bold text-[#1A1A1A]">{offer.hotelName}</h2>
+              <p className="text-sm font-semibold text-[#006CE4]">{offer.roomType}</p>
+              <p className="text-xs text-[#1A1A1A]/75">{offer.roomDescription}</p>
+              <p className="text-xs text-[#1A1A1A]/70">{offer.cancellationPolicy}</p>
             </div>
-            <div className="flex items-center justify-between gap-4 border-t border-[#F2DCE6] pt-4 lg:flex-col lg:items-end lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+            <div className="flex items-center justify-between gap-4 border-t border-[#D6E2F5] pt-4 lg:flex-col lg:items-end lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
               <div className="text-right">
-                <p className="text-xs uppercase text-[#24212A]/65">
+                <p className="text-xs uppercase text-[#1A1A1A]/65">
                   {offer.checkInDate} → {offer.checkOutDate}
                 </p>
-                <p className="font-display text-3xl font-bold text-[#24212A]">
+                <p className="font-display text-3xl font-bold text-[#1A1A1A]">
                   {offer.currency} {offer.totalAmount.toFixed(2)}
                 </p>
               </div>
@@ -188,15 +191,42 @@ export function HotelsSearchPage() {
         ))}
       </div>
 
-      <section className="mt-14 border-t border-[#F2DCE6] pt-10">
-        <div className="mb-5 flex flex-wrap items-center gap-3">
-          <h2 className="font-display text-3xl font-bold text-[#24212A]">
-            Sample Showcase Properties
-          </h2>
-          <SampleBadge label="Demo / Sample Data — Not Live Inventory" />
+      <section className="mt-14 border-t border-[#D6E2F5] pt-10">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="font-display text-3xl font-bold text-[#1A1A1A]">
+              Sample Showcase Properties
+            </h2>
+            <SampleBadge label="Demo / Sample Data — Not Live Inventory" />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {(['ALL', 'Federal & North', 'Punjab', 'Sindh'] as const).map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => setHotelRegionFilter(filter)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  hotelRegionFilter === filter
+                    ? 'bg-[#006CE4] text-white'
+                    : 'border border-[#D6E2F5] bg-white text-[#1A1A1A] hover:border-[#8DBCF5]'
+                }`}
+              >
+                {filter === 'ALL' ? 'All Pakistani Hotels' : filter}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {SAMPLE_HOTELS.map((hotel) => (
+          {SAMPLE_HOTELS.filter((h) => {
+            if (hotelRegionFilter === 'ALL') return true;
+            if (hotelRegionFilter === 'Federal & North') {
+              return ['ISB', 'PEW', 'GIL', 'KDU'].includes(h.city_code);
+            }
+            if (hotelRegionFilter === 'Punjab') {
+              return ['LHE', 'MUX'].includes(h.city_code);
+            }
+            return ['KHI', 'UET', 'GWD'].includes(h.city_code);
+          }).map((hotel) => (
             <HotelCard key={hotel.id} hotel={hotel} />
           ))}
         </div>

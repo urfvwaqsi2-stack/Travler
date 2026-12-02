@@ -13,29 +13,29 @@ describe('Flight Duration Formatting & Click-to-View Details', () => {
     ).toBe('2h 15m (2.3 hrs)');
   });
 
-  it('builds picture URLs and captions for Emirates (DXB) and PIA (ISB)', () => {
-    const emirates = getFlightVisualInfo({
-      airlineCode: 'EK',
-      ownerName: 'Emirates',
-      originIata: 'KHI',
-      destinationIata: 'DXB',
+  it('builds picture URLs and captions for PIA (ISB) and Airblue (KHI)', () => {
+    const airblue = getFlightVisualInfo({
+      airlineCode: 'PA',
+      ownerName: 'Airblue',
+      originIata: 'LHE',
+      destinationIata: 'KHI',
       cabinClass: 'Economy',
-      durationLabel: '2h 15m (2.3 hrs)',
+      durationLabel: '1h 50m (1.8 hrs)',
     });
-    expect(emirates.imageUrl).toContain('https://');
-    expect(emirates.caption).toContain('Emirates');
-    expect(emirates.caption).toContain('KHI → DXB');
-    expect(emirates.caption).toContain('2h 15m');
+    expect(airblue.imageUrl).toContain('https://');
+    expect(airblue.caption).toContain('Airblue');
+    expect(airblue.caption).toContain('LHE → KHI');
+    expect(airblue.caption).toContain('1h 50m');
 
     const pia = getFlightVisualInfo({
       airlineCode: 'PK',
       ownerName: 'Pakistan International Airlines (PIA)',
-      originIata: 'ISB',
-      destinationIata: 'DXB',
-      durationLabel: '3h 25m (3.4 hrs)',
+      originIata: 'KHI',
+      destinationIata: 'ISB',
+      durationLabel: '2h 00m (2.0 hrs)',
     });
     expect(pia.caption).toContain('Pakistan International Airlines (PIA)');
-    expect(pia.caption).toContain('ISB → DXB');
+    expect(pia.caption).toContain('KHI → ISB');
   });
 
   it('opens a flight detail modal with picture, caption, and flight hours when clicking a route card', () => {
@@ -45,14 +45,14 @@ describe('Flight Duration Formatting & Click-to-View Details', () => {
       </MemoryRouter>,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: /Islamabad → Dubai \(PIA\)/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Karachi → Islamabad \(PIA\)/i }));
 
     const dialog = screen.getByRole('dialog');
     expect(dialog).toBeInTheDocument();
-    expect(dialog).toHaveTextContent(/Hours of Flight:\s*3h 25m/i);
+    expect(dialog).toHaveTextContent(/Hours of Flight:\s*2h 00m/i);
     expect(dialog).toHaveTextContent(/Caption:/i);
-    expect(dialog).toHaveTextContent(/PIA direct flight/i);
-    expect(within(dialog).getByRole('img', { name: /Islamabad → Dubai \(PIA\)/i })).toBeInTheDocument();
+    expect(dialog).toHaveTextContent(/PIA domestic trunk flight/i);
+    expect(within(dialog).getByRole('img', { name: /Karachi → Islamabad \(PIA\)/i })).toBeInTheDocument();
   });
 
   it('lets travelers inspect pilot experience and choose a preferred pilot for their flight', () => {
@@ -66,7 +66,7 @@ describe('Flight Duration Formatting & Click-to-View Details', () => {
     // Filter to PIA pilots and open Capt. Ayesha Siddiqui's experience modal
     fireEvent.click(screen.getByRole('button', { name: /^PIA \(PK\)$/i }));
     expect(screen.getByText(/Capt\. Ayesha Siddiqui/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Capt\. Tariq Al-Mansoor/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Capt\. Zainab Tariq/i)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getAllByRole('button', { name: /Full Experience/i })[0]);
     const dialog = screen.getByRole('dialog');

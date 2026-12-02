@@ -43,15 +43,15 @@ export function DestinationsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#C13D79]">
-              ROAMORA Atlas
+            <span className="text-xs font-bold uppercase tracking-widest text-[#006CE4]">
+              TripWise Atlas
             </span>
             <SampleBadge label="Demo / Sample Destination Guides" />
           </div>
-          <h1 className="mt-2 font-display text-4xl font-bold text-[#24212A] sm:text-5xl">
+          <h1 className="mt-2 font-display text-4xl font-bold text-[#1A1A1A] sm:text-5xl">
             Curated Destinations
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#24212A]/75">
+          <p className="mt-2 max-w-2xl text-sm text-[#1A1A1A]/75">
             Explore inspiration guides and sample budgets, then launch live flight or hotel searches
             directly for any destination.
           </p>
@@ -59,7 +59,7 @@ export function DestinationsPage() {
 
         <div className="relative w-full sm:w-72">
           <Search
-            className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#C13D79]"
+            className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#006CE4]"
             aria-hidden="true"
           />
           <input
@@ -68,7 +68,7 @@ export function DestinationsPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter city or country..."
             aria-label="Filter destinations"
-            className="w-full rounded-full border border-[#F2DCE6] bg-[#FFF8FB] py-2.5 pl-10 pr-4 text-sm text-[#24212A] focus:border-[#C13D79] focus:outline-none"
+            className="w-full rounded-full border border-[#D6E2F5] bg-[#F5F8FD] py-2.5 pl-10 pr-4 text-sm text-[#1A1A1A] focus:border-[#006CE4] focus:outline-none"
           />
         </div>
       </div>
@@ -81,8 +81,8 @@ export function DestinationsPage() {
             onClick={() => setRegion(r)}
             className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
               region === r
-                ? 'bg-[#C13D79] text-white'
-                : 'border border-[#F2DCE6] bg-white text-[#24212A] hover:border-[#E88AB4]'
+                ? 'bg-[#006CE4] text-white'
+                : 'border border-[#D6E2F5] bg-white text-[#1A1A1A] hover:border-[#8DBCF5]'
             }`}
           >
             {r}
@@ -92,7 +92,7 @@ export function DestinationsPage() {
 
       {filtered.length === 0 ? (
         <div className="roamora-card mt-10 p-10 text-center">
-          <p className="text-sm text-[#24212A]/75">No destinations matched "{query}".</p>
+          <p className="text-sm text-[#1A1A1A]/75">No destinations matched "{query}".</p>
         </div>
       ) : (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

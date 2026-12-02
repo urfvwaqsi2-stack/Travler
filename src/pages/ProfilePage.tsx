@@ -69,21 +69,21 @@ export function ProfilePage() {
       subtitle="Manage your personal traveler details and currency preferences."
     >
       <div className="roamora-card max-w-2xl p-6 sm:p-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[#F2DCE6] pb-4 text-xs">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[#D6E2F5] pb-4 text-xs">
           <div>
-            <p className="font-semibold text-[#24212A]">{user?.email}</p>
-            <p className="text-[#24212A]/65">
-              Account Role: <strong className="uppercase text-[#C13D79]">{profile?.role || 'user'}</strong>
+            <p className="font-semibold text-[#1A1A1A]">{user?.email}</p>
+            <p className="text-[#1A1A1A]/65">
+              Account Role: <strong className="uppercase text-[#006CE4]">{profile?.role || 'user'}</strong>
             </p>
           </div>
-          <span className="rounded-full bg-[#F8C8DC]/60 px-3 py-1 font-semibold text-[#C13D79]">
+          <span className="rounded-full bg-[#D6E6FC]/60 px-3 py-1 font-semibold text-[#006CE4]">
             {user?.email_confirmed_at ? 'Email Verified' : 'Verification Pending'}
           </span>
         </div>
 
         <form onSubmit={handleSave} className="space-y-4">
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase text-[#24212A]/75">
+            <label className="mb-1 block text-xs font-semibold uppercase text-[#1A1A1A]/75">
               Full Name
             </label>
             <input
@@ -91,31 +91,31 @@ export function ProfilePage() {
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full rounded-xl border border-[#F2DCE6] px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#D6E2F5] px-3.5 py-2.5 text-sm"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase text-[#24212A]/75">
+            <label className="mb-1 block text-xs font-semibold uppercase text-[#1A1A1A]/75">
               Phone Number
             </label>
             <input
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full rounded-xl border border-[#F2DCE6] px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#D6E2F5] px-3.5 py-2.5 text-sm"
               placeholder="+1 212 555 0199"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase text-[#24212A]/75">
+            <label className="mb-1 block text-xs font-semibold uppercase text-[#1A1A1A]/75">
               Preferred Currency
             </label>
             <select
               value={preferredCurrency}
               onChange={(e) => setPreferredCurrency(e.target.value as typeof preferredCurrency)}
-              className="w-full rounded-xl border border-[#F2DCE6] px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#D6E2F5] px-3.5 py-2.5 text-sm"
             >
               <option value="USD">USD ($)</option>
               <option value="EUR">EUR (€)</option>

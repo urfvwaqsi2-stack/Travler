@@ -120,6 +120,17 @@ flightsRouter.post('/book', requireAuth, bookingRateLimiter, async (req: Authent
           flight_id: flightRow.id,
           offer_id: verifiedOffer.id,
           slices: verifiedOffer.slices,
+          origin_iata: firstSlice?.originIata || '',
+          destination_iata: firstSlice?.destinationIata || '',
+          departure_at: departureAt,
+          arrival_at: arrivalAt,
+          passengers: input.passengers.map((p) => ({
+            fullName: `${p.title.toUpperCase()} ${p.givenName} ${p.familyName}`.trim(),
+            email: p.email,
+            phone: p.phoneNumber,
+            bornOn: p.bornOn,
+            gender: p.gender,
+          })),
         },
       })
       .select()

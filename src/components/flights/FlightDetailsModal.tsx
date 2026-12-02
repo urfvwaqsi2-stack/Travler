@@ -158,7 +158,7 @@ export function FlightDetailsModal({
       role="dialog"
       aria-modal="true"
       aria-label={heading}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#24212A]/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1A1A]/60 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
@@ -169,7 +169,7 @@ export function FlightDetailsModal({
           type="button"
           onClick={onClose}
           aria-label="Close flight details"
-          className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#24212A] shadow hover:bg-[#F8C8DC]"
+          className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#1A1A1A] shadow hover:bg-[#D6E6FC]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -182,10 +182,10 @@ export function FlightDetailsModal({
               alt={heading}
               className={`h-full w-full object-cover ${target.kind === 'pilot' ? 'object-top' : ''}`}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#24212A]/85 via-[#24212A]/25 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/85 via-[#1A1A1A]/25 to-transparent" />
             <div className="absolute bottom-4 left-5 right-5 text-white">
               <div className="mb-2 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C13D79] px-3 py-1 text-xs font-bold text-white">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#006CE4] px-3 py-1 text-xs font-bold text-white">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                   {target.kind === 'pilot'
                     ? `Flight Hours Logged: ${hoursLabel}`
@@ -210,8 +210,8 @@ export function FlightDetailsModal({
             </div>
           </div>
 
-          <figcaption className="flex items-start gap-2 border-b border-[#F2DCE6] bg-[#FFF8FB] px-5 py-3 text-xs text-[#24212A]/85">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#C13D79]" aria-hidden="true" />
+          <figcaption className="flex items-start gap-2 border-b border-[#D6E2F5] bg-[#F5F8FD] px-5 py-3 text-xs text-[#1A1A1A]/85">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#006CE4]" aria-hidden="true" />
             <span>
               <strong>Caption:</strong> {caption}
             </span>
@@ -223,51 +223,51 @@ export function FlightDetailsModal({
           {target.kind === 'pilot' && (
             <>
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-3.5">
-                  <p className="text-[11px] font-bold uppercase text-[#C13D79]">Experience</p>
-                  <p className="mt-1 text-sm font-bold text-[#24212A]">
+                <div className="rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-3.5">
+                  <p className="text-[11px] font-bold uppercase text-[#006CE4]">Experience</p>
+                  <p className="mt-1 text-sm font-bold text-[#1A1A1A]">
                     {target.pilot.yearsExperience} Years
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-3.5">
-                  <p className="text-[11px] font-bold uppercase text-[#C13D79]">Flight Hours</p>
-                  <p className="mt-1 text-sm font-bold text-[#24212A]">
+                <div className="rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-3.5">
+                  <p className="text-[11px] font-bold uppercase text-[#006CE4]">Flight Hours</p>
+                  <p className="mt-1 text-sm font-bold text-[#1A1A1A]">
                     {target.pilot.flightHoursLogged}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-3.5">
-                  <p className="text-[11px] font-bold uppercase text-[#C13D79]">Traveler Rating</p>
-                  <p className="mt-1 inline-flex items-center gap-1 text-sm font-bold text-[#24212A]">
-                    <Star className="h-4 w-4 fill-[#E88AB4] text-[#C13D79]" aria-hidden="true" />
+                <div className="rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-3.5">
+                  <p className="text-[11px] font-bold uppercase text-[#006CE4]">Traveler Rating</p>
+                  <p className="mt-1 inline-flex items-center gap-1 text-sm font-bold text-[#1A1A1A]">
+                    <Star className="h-4 w-4 fill-[#8DBCF5] text-[#006CE4]" aria-hidden="true" />
                     {target.pilot.rating.toFixed(1)} / 5.0
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-3 rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-4 text-xs text-[#24212A]/85">
+              <div className="space-y-3 rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-4 text-xs text-[#1A1A1A]/85">
                 <p>
-                  <strong className="text-[#C13D79]">Specialty:</strong> {target.pilot.specialty}
+                  <strong className="text-[#006CE4]">Specialty:</strong> {target.pilot.specialty}
                 </p>
                 <p>
-                  <strong className="text-[#C13D79]">Aircraft Type Ratings:</strong>{' '}
+                  <strong className="text-[#006CE4]">Aircraft Type Ratings:</strong>{' '}
                   {target.pilot.aircraftRatings.join(' · ')}
                 </p>
                 <p>
-                  <strong className="text-[#C13D79]">Cockpit Languages:</strong>{' '}
+                  <strong className="text-[#006CE4]">Cockpit Languages:</strong>{' '}
                   {target.pilot.languages.join(', ')}
                 </p>
                 <p className="leading-relaxed">{target.pilot.bio}</p>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="text-[11px] text-[#24212A]/65">
+                <span className="text-[11px] text-[#1A1A1A]/65">
                   Sample crew preference profile — airline assigns final operating crew before departure.
                 </span>
                 <div className="flex gap-2">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="rounded-full border border-[#F2DCE6] px-5 py-2.5 text-xs font-semibold text-[#24212A]"
+                    className="rounded-full border border-[#D6E2F5] px-5 py-2.5 text-xs font-semibold text-[#1A1A1A]"
                   >
                     Close
                   </button>
@@ -294,20 +294,20 @@ export function FlightDetailsModal({
           {target.kind === 'offer' && (
             <>
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-3.5">
-                  <p className="text-[11px] font-bold uppercase text-[#C13D79]">Hours of Flight</p>
-                  <p className="mt-1 text-sm font-bold text-[#24212A]">{hoursLabel}</p>
+                <div className="rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-3.5">
+                  <p className="text-[11px] font-bold uppercase text-[#006CE4]">Hours of Flight</p>
+                  <p className="mt-1 text-sm font-bold text-[#1A1A1A]">{hoursLabel}</p>
                 </div>
-                <div className="rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-3.5">
-                  <p className="text-[11px] font-bold uppercase text-[#C13D79]">Baggage</p>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-[#24212A]">
-                    <Luggage className="h-3.5 w-3.5 shrink-0 text-[#C13D79]" aria-hidden="true" />
+                <div className="rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-3.5">
+                  <p className="text-[11px] font-bold uppercase text-[#006CE4]">Baggage</p>
+                  <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-[#1A1A1A]">
+                    <Luggage className="h-3.5 w-3.5 shrink-0 text-[#006CE4]" aria-hidden="true" />
                     {target.offer.baggageSummary}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-3.5">
-                  <p className="text-[11px] font-bold uppercase text-[#C13D79]">Revalidated Fare</p>
-                  <p className="mt-1 font-display text-2xl font-bold text-[#24212A]">
+                <div className="rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-3.5">
+                  <p className="text-[11px] font-bold uppercase text-[#006CE4]">Revalidated Fare</p>
+                  <p className="mt-1 font-display text-2xl font-bold text-[#1A1A1A]">
                     {target.offer.currency} {target.offer.totalAmount.toFixed(2)}
                   </p>
                 </div>
@@ -323,15 +323,15 @@ export function FlightDetailsModal({
                   return (
                     <div
                       key={sIdx}
-                      className="space-y-3 rounded-2xl border border-[#F2DCE6] bg-white p-4"
+                      className="space-y-3 rounded-2xl border border-[#D6E2F5] bg-white p-4"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F2DCE6] pb-2.5">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[#C13D79]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D6E2F5] pb-2.5">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[#006CE4]">
                           <Plane className="h-3.5 w-3.5" aria-hidden="true" />
                           {sIdx === 0 ? 'Outbound Journey' : 'Return Journey'} · {slice.originIata} →{' '}
                           {slice.destinationIata}
                         </span>
-                        <span className="text-xs font-semibold text-[#24212A]">
+                        <span className="text-xs font-semibold text-[#1A1A1A]">
                           Total Duration: {sliceDuration} ·{' '}
                           {slice.stops === 0 ? 'Nonstop' : `${slice.stops} stop(s)`}
                         </span>
@@ -347,36 +347,36 @@ export function FlightDetailsModal({
                           return (
                             <div
                               key={segIdx}
-                              className="rounded-xl border border-[#F2DCE6] bg-[#FFF8FB] p-3 text-xs"
+                              className="rounded-xl border border-[#D6E2F5] bg-[#F5F8FD] p-3 text-xs"
                             >
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="font-bold text-[#24212A]">
+                                <span className="font-bold text-[#1A1A1A]">
                                   {seg.airlineName} · {seg.flightNumber}
                                   {seg.aircraft ? ` · ${seg.aircraft}` : ''}
                                 </span>
-                                <span className="inline-flex items-center gap-1 font-semibold text-[#C13D79]">
+                                <span className="inline-flex items-center gap-1 font-semibold text-[#006CE4]">
                                   <Clock className="h-3 w-3" aria-hidden="true" />
                                   Leg Time: {segHours}
                                 </span>
                               </div>
                               <div className="mt-2 grid gap-2 sm:grid-cols-2">
                                 <div>
-                                  <p className="font-semibold text-[#24212A]">
+                                  <p className="font-semibold text-[#1A1A1A]">
                                     Depart: {seg.originIata}{' '}
                                     {seg.originCity ? `(${seg.originCity})` : ''}
                                   </p>
-                                  <p className="text-[#24212A]/70">
+                                  <p className="text-[#1A1A1A]/70">
                                     {seg.departingAt
                                       ? new Date(seg.departingAt).toLocaleString()
                                       : 'Time confirmed by carrier'}
                                   </p>
                                 </div>
                                 <div>
-                                  <p className="font-semibold text-[#24212A]">
+                                  <p className="font-semibold text-[#1A1A1A]">
                                     Arrive: {seg.destinationIata}{' '}
                                     {seg.destinationCity ? `(${seg.destinationCity})` : ''}
                                   </p>
-                                  <p className="text-[#24212A]/70">
+                                  <p className="text-[#1A1A1A]/70">
                                     {seg.arrivingAt
                                       ? new Date(seg.arrivingAt).toLocaleString()
                                       : 'Time confirmed by carrier'}
@@ -392,10 +392,10 @@ export function FlightDetailsModal({
                 })}
               </div>
 
-              <div className="flex items-start gap-2 rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-4 text-xs text-[#24212A]/80">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#C13D79]" aria-hidden="true" />
+              <div className="flex items-start gap-2 rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-4 text-xs text-[#1A1A1A]/80">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#006CE4]" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-[#24212A]">
+                  <p className="font-semibold text-[#1A1A1A]">
                     {target.offer.refundable ? 'Refundable Fare' : 'Non-refundable Fare'}
                     {target.offer.changeable ? ' · Changes Allowed' : ''}
                   </p>
@@ -408,24 +408,24 @@ export function FlightDetailsModal({
           {target.kind === 'route' && (
             <>
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-3.5">
-                  <p className="text-[11px] font-bold uppercase text-[#C13D79]">Typical Flight Hours</p>
-                  <p className="mt-1 text-sm font-bold text-[#24212A]">{target.route.flightHours}</p>
+                <div className="rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-3.5">
+                  <p className="text-[11px] font-bold uppercase text-[#006CE4]">Typical Flight Hours</p>
+                  <p className="mt-1 text-sm font-bold text-[#1A1A1A]">{target.route.flightHours}</p>
                 </div>
-                <div className="rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-3.5">
-                  <p className="text-[11px] font-bold uppercase text-[#C13D79]">Route Distance</p>
-                  <p className="mt-1 text-sm font-bold text-[#24212A]">
+                <div className="rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-3.5">
+                  <p className="text-[11px] font-bold uppercase text-[#006CE4]">Route Distance</p>
+                  <p className="mt-1 text-sm font-bold text-[#1A1A1A]">
                     {target.route.distanceKm.toLocaleString()} km
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-3.5">
-                  <p className="text-[11px] font-bold uppercase text-[#C13D79]">Typical Aircraft</p>
-                  <p className="mt-1 text-xs font-bold text-[#24212A]">{target.route.aircraft}</p>
+                <div className="rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-3.5">
+                  <p className="text-[11px] font-bold uppercase text-[#006CE4]">Typical Aircraft</p>
+                  <p className="mt-1 text-xs font-bold text-[#1A1A1A]">{target.route.aircraft}</p>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-4 text-xs text-[#24212A]/80">
-                <p className="flex items-center gap-1.5 font-semibold text-[#C13D79]">
+              <div className="rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-4 text-xs text-[#1A1A1A]/80">
+                <p className="flex items-center gap-1.5 font-semibold text-[#006CE4]">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                   Airports & Schedule Note
                 </p>
@@ -442,29 +442,29 @@ export function FlightDetailsModal({
           {target.kind === 'airline' && (
             <>
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-3.5">
-                  <p className="text-[11px] font-bold uppercase text-[#C13D79]">Typical Fleet</p>
-                  <p className="mt-1 text-sm font-bold text-[#24212A]">
+                <div className="rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-3.5">
+                  <p className="text-[11px] font-bold uppercase text-[#006CE4]">Typical Fleet</p>
+                  <p className="mt-1 text-sm font-bold text-[#1A1A1A]">
                     {target.airline.typicalAircraft}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-3.5">
-                  <p className="text-[11px] font-bold uppercase text-[#C13D79]">Baggage & Tariff</p>
-                  <p className="mt-1 text-xs font-medium text-[#24212A]/80">
+                <div className="rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-3.5">
+                  <p className="text-[11px] font-bold uppercase text-[#006CE4]">Baggage & Tariff</p>
+                  <p className="mt-1 text-xs font-medium text-[#1A1A1A]/80">
                     {target.airline.baggageNote}
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-4">
-                <p className="flex items-center gap-1.5 text-xs font-bold uppercase text-[#C13D79]">
+              <div className="rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-4">
+                <p className="flex items-center gap-1.5 text-xs font-bold uppercase text-[#006CE4]">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   Onboard Experience Highlights
                 </p>
-                <ul className="mt-2 space-y-1.5 text-xs text-[#24212A]/85">
+                <ul className="mt-2 space-y-1.5 text-xs text-[#1A1A1A]/85">
                   {target.airline.cabinHighlights.map((item) => (
                     <li key={item} className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#C13D79]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#006CE4]" />
                       {item}
                     </li>
                   ))}
@@ -475,9 +475,9 @@ export function FlightDetailsModal({
 
           {/* Choose Experienced Pilot (shown for offers, routes, and airlines) */}
           {target.kind !== 'pilot' && matchingPilots.length > 0 && (
-            <div className="space-y-3 rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-4">
+            <div className="space-y-3 rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C13D79]">
+                <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#006CE4]">
                   <Award className="h-4 w-4" aria-hidden="true" />
                   Choose Experienced Pilot Preference (Sample Roster)
                 </p>
@@ -495,8 +495,8 @@ export function FlightDetailsModal({
                       key={pilot.id}
                       className={`flex items-start gap-3 rounded-xl border p-3 text-xs transition-colors ${
                         isChosen
-                          ? 'border-[#C13D79] bg-white shadow-xs'
-                          : 'border-[#F2DCE6] bg-white/80'
+                          ? 'border-[#006CE4] bg-white shadow-xs'
+                          : 'border-[#D6E2F5] bg-white/80'
                       }`}
                     >
                       <ImageWithFallback
@@ -506,15 +506,15 @@ export function FlightDetailsModal({
                       />
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex items-center justify-between gap-1">
-                          <p className="truncate font-bold text-[#24212A]">{pilot.name}</p>
-                          <span className="shrink-0 font-bold text-[#C13D79]">
+                          <p className="truncate font-bold text-[#1A1A1A]">{pilot.name}</p>
+                          <span className="shrink-0 font-bold text-[#006CE4]">
                             ★ {pilot.rating.toFixed(1)}
                           </span>
                         </div>
-                        <p className="text-[11px] font-semibold text-[#C13D79]">
+                        <p className="text-[11px] font-semibold text-[#006CE4]">
                           {pilot.yearsExperience} yrs · {pilot.flightHoursLogged}
                         </p>
-                        <p className="line-clamp-2 text-[11px] text-[#24212A]/75">
+                        <p className="line-clamp-2 text-[11px] text-[#1A1A1A]/75">
                           {pilot.specialty}
                         </p>
                         {onSelectPilot && (
@@ -524,7 +524,7 @@ export function FlightDetailsModal({
                             className={`mt-1 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold ${
                               isChosen
                                 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                                : 'bg-[#F8C8DC]/60 text-[#C13D79] hover:bg-[#F8C8DC]'
+                                : 'bg-[#D6E6FC]/60 text-[#006CE4] hover:bg-[#D6E6FC]'
                             }`}
                           >
                             {isChosen ? (
@@ -551,7 +551,7 @@ export function FlightDetailsModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full border border-[#F2DCE6] px-5 py-2.5 text-xs font-semibold text-[#24212A]"
+                className="rounded-full border border-[#D6E2F5] px-5 py-2.5 text-xs font-semibold text-[#1A1A1A]"
               >
                 Back to Offers
               </button>
@@ -572,7 +572,7 @@ export function FlightDetailsModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full border border-[#F2DCE6] px-5 py-2.5 text-xs font-semibold text-[#24212A]"
+                className="rounded-full border border-[#D6E2F5] px-5 py-2.5 text-xs font-semibold text-[#1A1A1A]"
               >
                 Close Preview
               </button>
@@ -600,7 +600,7 @@ export function FlightDetailsModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full border border-[#F2DCE6] px-5 py-2.5 text-xs font-semibold text-[#24212A]"
+                className="rounded-full border border-[#D6E2F5] px-5 py-2.5 text-xs font-semibold text-[#1A1A1A]"
               >
                 Close
               </button>
@@ -609,8 +609,8 @@ export function FlightDetailsModal({
                   type="button"
                   onClick={() =>
                     onSearchRoute({
-                      origin: target.airline.code === 'EK' ? 'KHI' : 'ISB',
-                      destination: target.airline.hubs[0] || 'DXB',
+                      origin: target.airline.hubs[0] === 'ISB' ? 'KHI' : 'ISB',
+                      destination: target.airline.hubs[0] || 'LHE',
                       airline: target.airline.code,
                     })
                   }

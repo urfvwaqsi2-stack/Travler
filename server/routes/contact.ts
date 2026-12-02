@@ -48,7 +48,7 @@ contactRouter.post('/', optionalAuth, contactRateLimiter, async (req: Authentica
     res.status(201).json({
       submitted: true,
       inquiryId: data.id,
-      message: 'Your inquiry has been saved and routed to the ROAMORA concierge team.',
+      message: 'Your inquiry has been saved and routed to the TripWise concierge team.',
     });
   } catch (err) {
     next(err);

@@ -58,17 +58,17 @@ export function MyTripsPage() {
   const [bookings, setBookings] = useState<SavedBookingRef[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const [title, setTitle] = useState('Autumn European Escape');
+  const [title, setTitle] = useState('Northern Pakistan & Heritage Tour');
   const [description, setDescription] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
-  const [currency, setCurrency] = useState('USD');
+  const [currency, setCurrency] = useState('PKR');
   const [stops, setStops] = useState<StopDraft[]>([
     {
-      title: 'Paris Arrival',
-      location_name: 'Paris, France',
-      latitude: 48.8566,
-      longitude: 2.3522,
+      title: 'Islamabad Arrival',
+      location_name: 'Islamabad, Pakistan',
+      latitude: 33.6844,
+      longitude: 73.0479,
       stop_order: 0,
       arrival_date: '',
       departure_date: '',
@@ -306,20 +306,20 @@ export function MyTripsPage() {
       <div className="grid gap-6 xl:grid-cols-[260px_1fr]">
         <div className="roamora-card h-fit space-y-3 p-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#C13D79]">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#006CE4]">
               Saved Trips
             </h2>
             <button
               type="button"
               onClick={resetNewItinerary}
-              className="inline-flex items-center gap-1 rounded-full bg-[#F8C8DC]/70 px-2.5 py-1 text-xs font-semibold text-[#C13D79]"
+              className="inline-flex items-center gap-1 rounded-full bg-[#D6E6FC]/70 px-2.5 py-1 text-xs font-semibold text-[#006CE4]"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               New
             </button>
           </div>
           {itineraries.length === 0 ? (
-            <p className="text-xs text-[#24212A]/65">No saved itineraries yet.</p>
+            <p className="text-xs text-[#1A1A1A]/65">No saved itineraries yet.</p>
           ) : (
             <ul className="space-y-1.5">
               {itineraries.map((it) => (
@@ -329,8 +329,8 @@ export function MyTripsPage() {
                     onClick={() => hydrateForm(it)}
                     className={`w-full rounded-xl px-3 py-2 text-left text-sm transition-colors ${
                       selectedId === it.id
-                        ? 'bg-[#C13D79] font-semibold text-white'
-                        : 'bg-[#FFF8FB] text-[#24212A] hover:bg-[#F8C8DC]/50'
+                        ? 'bg-[#006CE4] font-semibold text-white'
+                        : 'bg-[#F5F8FD] text-[#1A1A1A] hover:bg-[#D6E6FC]/50'
                     }`}
                   >
                     <span className="block truncate">{it.title}</span>
@@ -349,10 +349,10 @@ export function MyTripsPage() {
           <div className="roamora-card space-y-4 p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#C13D79]">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#006CE4]">
                   Calculated Trip Total (Saved Bookings + Stops)
                 </p>
-                <p className="font-display text-3xl font-bold text-[#24212A]">
+                <p className="font-display text-3xl font-bold text-[#1A1A1A]">
                   {currency} {calculatedBudget.toFixed(2)}
                 </p>
               </div>
@@ -360,7 +360,7 @@ export function MyTripsPage() {
                 <button
                   type="button"
                   onClick={handleComputeRoutes}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E88AB4] px-4 py-2 text-xs font-semibold text-[#C13D79] hover:bg-[#FFF8FB]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#8DBCF5] px-4 py-2 text-xs font-semibold text-[#006CE4] hover:bg-[#F5F8FD]"
                 >
                   <Route className="h-3.5 w-3.5" aria-hidden="true" />
                   Route Distances
@@ -368,7 +368,7 @@ export function MyTripsPage() {
                 <button
                   type="button"
                   onClick={handleExportPdf}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F8C8DC] px-4 py-2 text-xs font-semibold text-[#24212A] hover:bg-[#E88AB4]/60"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#D6E6FC] px-4 py-2 text-xs font-semibold text-[#1A1A1A] hover:bg-[#8DBCF5]/60"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   Export PDF
@@ -385,7 +385,7 @@ export function MyTripsPage() {
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <div className="sm:col-span-2">
-                <label className="mb-1 block text-xs font-semibold uppercase text-[#24212A]/75">
+                <label className="mb-1 block text-xs font-semibold uppercase text-[#1A1A1A]/75">
                   Trip Title
                 </label>
                 <input
@@ -393,29 +393,29 @@ export function MyTripsPage() {
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full rounded-xl border border-[#F2DCE6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#D6E2F5] px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-[#24212A]/75">
+                <label className="mb-1 block text-xs font-semibold uppercase text-[#1A1A1A]/75">
                   Start Date
                 </label>
                 <input
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="w-full rounded-xl border border-[#F2DCE6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#D6E2F5] px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-[#24212A]/75">
+                <label className="mb-1 block text-xs font-semibold uppercase text-[#1A1A1A]/75">
                   End Date
                 </label>
                 <input
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="w-full rounded-xl border border-[#F2DCE6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#D6E2F5] px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -425,13 +425,13 @@ export function MyTripsPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Trip summary or notes..."
-              className="w-full rounded-xl border border-[#F2DCE6] px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-[#D6E2F5] px-3 py-2 text-sm"
             />
 
             {routeResult && (
-              <div className="rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-4 text-xs">
+              <div className="rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-4 text-xs">
                 {!routeResult.configured ? (
-                  <p className="text-[#C13D79]">{routeResult.message}</p>
+                  <p className="text-[#006CE4]">{routeResult.message}</p>
                 ) : routeResult.legs.length === 0 ? (
                   <p>Add at least two stops with coordinates to compute driving distances.</p>
                 ) : (
@@ -460,7 +460,7 @@ export function MyTripsPage() {
 
           <div className="roamora-card space-y-4 p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="font-display text-2xl font-bold text-[#24212A]">
+              <h2 className="font-display text-2xl font-bold text-[#1A1A1A]">
                 Multi-City Stops ({stops.length})
               </h2>
               <div className="flex flex-wrap gap-2">
@@ -473,7 +473,7 @@ export function MyTripsPage() {
                       e.target.value = '';
                     }
                   }}
-                  className="rounded-full border border-[#E88AB4] bg-[#FFF8FB] px-3.5 py-1.5 text-xs font-semibold text-[#C13D79]"
+                  className="rounded-full border border-[#8DBCF5] bg-[#F5F8FD] px-3.5 py-1.5 text-xs font-semibold text-[#006CE4]"
                 >
                   <option value="" disabled>
                     + Add Stop
@@ -491,10 +491,10 @@ export function MyTripsPage() {
             {stops.map((stop, idx) => (
               <div
                 key={idx}
-                className="space-y-3 rounded-2xl border border-[#F2DCE6] bg-[#FFF8FB] p-4"
+                className="space-y-3 rounded-2xl border border-[#D6E2F5] bg-[#F5F8FD] p-4"
               >
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[#C13D79]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[#006CE4]">
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                     Stop {idx + 1}
                   </span>
@@ -504,7 +504,7 @@ export function MyTripsPage() {
                       onClick={() => moveStop(idx, -1)}
                       disabled={idx === 0}
                       aria-label="Move stop up"
-                      className="rounded-lg border border-[#F2DCE6] bg-white p-1.5 disabled:opacity-40"
+                      className="rounded-lg border border-[#D6E2F5] bg-white p-1.5 disabled:opacity-40"
                     >
                       <ArrowUp className="h-3.5 w-3.5" />
                     </button>
@@ -513,7 +513,7 @@ export function MyTripsPage() {
                       onClick={() => moveStop(idx, 1)}
                       disabled={idx === stops.length - 1}
                       aria-label="Move stop down"
-                      className="rounded-lg border border-[#F2DCE6] bg-white p-1.5 disabled:opacity-40"
+                      className="rounded-lg border border-[#D6E2F5] bg-white p-1.5 disabled:opacity-40"
                     >
                       <ArrowDown className="h-3.5 w-3.5" />
                     </button>
@@ -535,7 +535,7 @@ export function MyTripsPage() {
                     placeholder="Stop Title"
                     value={stop.title}
                     onChange={(e) => updateStop(idx, { title: e.target.value })}
-                    className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
                   />
                   <input
                     type="text"
@@ -543,19 +543,19 @@ export function MyTripsPage() {
                     placeholder="City, Country"
                     value={stop.location_name}
                     onChange={(e) => updateStop(idx, { location_name: e.target.value })}
-                    className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
                   />
                   <input
                     type="date"
                     value={stop.arrival_date}
                     onChange={(e) => updateStop(idx, { arrival_date: e.target.value })}
-                    className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
                   />
                   <input
                     type="date"
                     value={stop.departure_date}
                     onChange={(e) => updateStop(idx, { departure_date: e.target.value })}
-                    className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
                   />
                 </div>
 
@@ -565,14 +565,14 @@ export function MyTripsPage() {
                     placeholder="Flight Reference (e.g. PNR)"
                     value={stop.external_flight_ref}
                     onChange={(e) => updateStop(idx, { external_flight_ref: e.target.value })}
-                    className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
                   />
                   <input
                     type="text"
                     placeholder="Hotel Confirmation Ref"
                     value={stop.external_hotel_ref}
                     onChange={(e) => updateStop(idx, { external_hotel_ref: e.target.value })}
-                    className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
                   />
                   <input
                     type="number"
@@ -581,7 +581,7 @@ export function MyTripsPage() {
                     placeholder="Stop Budget"
                     value={stop.estimated_cost}
                     onChange={(e) => updateStop(idx, { estimated_cost: Number(e.target.value) })}
-                    className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
                   />
                 </div>
 
@@ -592,7 +592,7 @@ export function MyTripsPage() {
                       onChange={(e) =>
                         updateStop(idx, { flight_booking_id: e.target.value || null })
                       }
-                      className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-xs"
+                      className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-xs"
                     >
                       <option value="">Attach Saved Flight Booking (Optional)</option>
                       {bookings
@@ -608,7 +608,7 @@ export function MyTripsPage() {
                       onChange={(e) =>
                         updateStop(idx, { hotel_booking_id: e.target.value || null })
                       }
-                      className="rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-xs"
+                      className="rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-xs"
                     >
                       <option value="">Attach Saved Hotel Booking (Optional)</option>
                       {bookings
@@ -627,7 +627,7 @@ export function MyTripsPage() {
                   placeholder="Day notes, restaurant bookings, museum tickets..."
                   value={stop.notes}
                   onChange={(e) => updateStop(idx, { notes: e.target.value })}
-                  className="w-full rounded-xl border border-[#F2DCE6] bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#D6E2F5] bg-white px-3 py-2 text-sm"
                 />
               </div>
             ))}
@@ -635,7 +635,7 @@ export function MyTripsPage() {
 
           {selectedId && (
             <div className="roamora-card space-y-3 p-6">
-              <h3 className="font-display text-xl font-bold text-[#24212A]">
+              <h3 className="font-display text-xl font-bold text-[#1A1A1A]">
                 Collaborator Access
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -644,12 +644,12 @@ export function MyTripsPage() {
                   value={collabEmail}
                   onChange={(e) => setCollabEmail(e.target.value)}
                   placeholder="co-traveler@example.com"
-                  className="flex-1 rounded-xl border border-[#F2DCE6] px-3 py-2 text-sm"
+                  className="flex-1 rounded-xl border border-[#D6E2F5] px-3 py-2 text-sm"
                 />
                 <button
                   type="button"
                   onClick={handleInviteCollaborator}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#C13D79] px-4 py-2 text-xs font-semibold text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#006CE4] px-4 py-2 text-xs font-semibold text-white"
                 >
                   <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                   Invite Editor

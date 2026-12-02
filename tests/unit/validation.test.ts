@@ -24,20 +24,20 @@ describe('Shared Zod Validation Schemas', () => {
     expect(res.passengers).toBe(2);
   });
 
-  it('normalizes preferredAirline codes and includes Emirates, PIA, Pakistani and Indian airports', () => {
+  it('normalizes preferredAirline codes and includes Pakistani airlines and domestic airports only', () => {
     const res = flightSearchSchema.parse({
       origin: 'khi',
-      destination: 'dxb',
+      destination: 'isb',
       departureDate: '2026-12-10',
       tripType: 'one_way',
       passengers: 1,
-      preferredAirline: 'ek',
+      preferredAirline: 'pk',
     });
-    expect(res.preferredAirline).toBe('EK');
+    expect(res.preferredAirline).toBe('PK');
 
     const badAirline = flightSearchSchema.safeParse({
-      origin: 'DEL',
-      destination: 'DXB',
+      origin: 'LHE',
+      destination: 'KHI',
       departureDate: '2026-12-10',
       tripType: 'one_way',
       passengers: 1,
@@ -46,13 +46,16 @@ describe('Shared Zod Validation Schemas', () => {
     expect(badAirline.success).toBe(false);
 
     const codes = new Set(AIRPORTS.map((a) => a.code));
-    expect(codes.has('DXB')).toBe(true);
     expect(codes.has('ISB')).toBe(true);
     expect(codes.has('LHE')).toBe(true);
     expect(codes.has('KHI')).toBe(true);
-    expect(codes.has('DEL')).toBe(true);
-    expect(codes.has('BOM')).toBe(true);
-    expect(FEATURED_AIRLINES.map((a) => a.code)).toEqual(expect.arrayContaining(['EK', 'PK']));
+    expect(codes.has('PEW')).toBe(true);
+    expect(codes.has('KDU')).toBe(true);
+    expect(codes.has('GIL')).toBe(true);
+    expect(codes.has('DXB')).toBe(false);
+    expect(codes.has('DEL')).toBe(false);
+    expect(AIRPORTS.every((a) => a.country === 'Pakistan')).toBe(true);
+    expect(FEATURED_AIRLINES.map((a) => a.code)).toEqual(expect.arrayContaining(['PK', 'PA', 'ER', '9P']));
   });
 
   it('rejects round-trip flight search when returnDate precedes departureDate or airports match', () => {

@@ -1,8 +1,8 @@
 const STATUS_STYLES: Record<string, string> = {
   confirmed: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   complete: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  pending_payment: 'bg-[#F8C8DC]/60 text-[#C13D79] border-[#E88AB4]',
-  initiated: 'bg-[#F8C8DC]/60 text-[#C13D79] border-[#E88AB4]',
+  pending_payment: 'bg-[#D6E6FC]/60 text-[#006CE4] border-[#8DBCF5]',
+  initiated: 'bg-[#D6E6FC]/60 text-[#006CE4] border-[#8DBCF5]',
   pending: 'bg-amber-50 text-amber-800 border-amber-200',
   cancellation_requested: 'bg-amber-50 text-amber-800 border-amber-200',
   processing: 'bg-amber-50 text-amber-800 border-amber-200',
